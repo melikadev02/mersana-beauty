@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"> <!-- کدگذاری کاراکترهای فارسی -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- تنظیم برای نمایش در موبایل -->
+<title>خدمات آرایشگری | مرسانا بیوتی</title> <!-- عنوان صفحه -->
+<link rel="preconnect" href="https://fonts.googleapis.com"> <!-- پیش‌اتصال برای بارگذاری سریع فونت -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- پیش‌اتصال برای بارگذاری سریع فونت -->
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"> <!-- بارگذاری فونت وزیرمتن -->
+<link rel="stylesheet" href="style.css"> <!-- لینک به فایل استایل CSS -->
+</head>
+<body>
+
+<!-- نوار بالای سایت با پیام تبلیغاتی -->
+<div class="topbar">
+  <p>🌸 رزرو آنلاین نوبت خدمات آرایشگری &nbsp;|&nbsp; ارسال رایگان برای خریدهای بالای ۵۰۰ هزار تومان</p>
+</div>
+
+<!-- هدر سایت شامل لوگو، منو و آیکون‌ها -->
+<header class="site-header">
+  <div class="container header-inner">
+    <!-- لوگو با لینک به صفحه اصلی -->
+    <a href="index.html" class="logo">
+      <span class="logo-mark">✿</span> <!-- آیکون گل -->
+      <span class="logo-text">مرسانا<small>سالن زیبایی و فروشگاه آرایشی</small></span> <!-- نام برند با زیرنویس -->
+    </a>
+
+    <!-- منوی اصلی -->
+    <nav class="main-nav">
+      <a href="index.html">خانه</a> <!-- لینک به صفحه اصلی -->
+      <a href="services.html" class="active">خدمات</a> <!-- لینک به صفحه خدمات (فعال) -->
+      <a href="products.html">محصولات</a> <!-- لینک به صفحه محصولات -->
+      <a href="brands.html">برندها</a> <!-- لینک به صفحه برندها -->
+      <a href="offers.html">تخفیف‌ها</a> <!-- لینک به صفحه تخفیف‌ها -->
+      <a href="about.html">درباره ما</a> <!-- لینک به صفحه درباره ما -->
+      <a href="contact.html">تماس با ما</a> <!-- لینک به صفحه تماس با ما -->
+    </nav>
+
+    <!-- آیکون‌های سمت راست هدر -->
+    <div class="header-icons">
+      <!-- دکمه جستجو با لینک به پنل جستجو -->
+      <a href="#search-panel" class="icon-btn" aria-label="جستجو">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> <!-- آیکون ذره‌بین -->
+      </a>
+      <!-- دکمه حساب کاربری -->
+      <button class="icon-btn" aria-label="حساب کاربری">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg> <!-- آیکون پروفایل -->
+      </button>
+      <!-- دکمه سبد خرید با تعداد -->
+      <a href="cart.html" class="icon-btn cart-btn" aria-label="سبد خرید">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg> <!-- آیکون سبد خرید -->
+        <span class="cart-badge">2</span> <!-- نشانگر تعداد محصولات در سبد -->
+      </a>
+      <!-- دکمه رزرو نوبت -->
+      <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+      <!-- دکمه خرید محصولات -->
+      <a href="products.html" class="btn btn-primary btn-small">خرید محصولات</a>
+    </div>
+  </div>
+</header>
+
+<!-- پنل جستجوی سراسری (با لینک دهی target) -->
+<div class="search-panel" id="search-panel">
+  <div class="search-panel-inner">
+    <!-- فرم جستجو -->
+    <form class="search-form" action="products.html" method="get">
+      <input type="text" placeholder="جستجوی محصول یا خدمت..."> <!-- فیلد ورودی جستجو -->
+      <button type="submit" class="btn btn-primary btn-small">جستجو</button> <!-- دکمه ارسال جستجو -->
+      <a href="#" class="search-close" aria-label="بستن">✕</a> <!-- دکمه بستن پنل -->
+    </form>
+    <!-- جستجوی سریع با پیشنهادات -->
+    <div class="search-quick">
+      <span>پیشنهادی:</span>
+      <a href="services.html#cat-hair">خدمات مو</a> <!-- لینک به بخش خدمات مو -->
+      <a href="services.html#cat-makeup">میکاپ و عروس</a> <!-- لینک به بخش میکاپ و عروس -->
+      <a href="products.html">محصولات پوست</a> <!-- لینک به محصولات پوست -->
+      <a href="offers.html">تخفیف‌های امروز</a> <!-- لینک به تخفیف‌ها -->
+    </div>
+  </div>
+</div>
+
+<!-- بخش بردکرامب (مسیر صفحه) -->
+<div class="breadcrumb">
+  <div class="container">
+    <a href="index.html">خانه</a> <span>/</span> <span class="current">خدمات</span> <!-- نمایش مسیر فعلی -->
+  </div>
+</div>
+
+<!-- هیرو صفحه خدمات با پس‌زمینه صورتی -->
+<section class="page-hero page-hero-pink">
+  <div class="container">
+    <p class="section-eyebrow">سالن زیبایی مرسانا</p> <!-- برچسب بالای تیتر -->
+    <h1>خدمات آرایشگری و زیبایی مرسانا</h1> <!-- تیتر اصلی -->
+    <p class="page-hero-sub">علاوه بر فروشگاه لوازم آرایشی، سالن زیبایی مرسانا خدمات حرفه‌ای مو، ناخن، ابرو و مژه، میکاپ و عروس، پوست، وکس و آرایش دائم را با بهترین کیفیت به شما ارائه می‌دهد.</p> <!-- توضیحات زیر تیتر -->
+  </div>
+</section>
+
+<!-- ناوبری دسته‌بندی خدمات (لینک به بخش‌های مختلف صفحه) -->
+<div class="container">
+  <div class="services-catnav">
+    <a href="#cat-hair">مو</a> <!-- لینک به بخش خدمات مو -->
+    <a href="#cat-nails">ناخن</a> <!-- لینک به بخش خدمات ناخن -->
+    <a href="#cat-brows">ابرو و مژه</a> <!-- لینک به بخش ابرو و مژه -->
+    <a href="#cat-makeup">میکاپ و عروس</a> <!-- لینک به بخش میکاپ و عروس -->
+    <a href="#cat-skin">پوست و پاکسازی</a> <!-- لینک به بخش پوست و پاکسازی -->
+    <a href="#cat-wax">وکس و اپیلاسیون</a> <!-- لینک به بخش وکس و اپیلاسیون -->
+    <a href="#cat-tattoo">تاتو و آرایش دائم</a> <!-- لینک به بخش تاتو و آرایش دائم -->
+  </div>
+</div>
+
+<!-- ========== بخش خدمات مو ========== -->
+<section class="service-category" id="cat-hair">
+  <div class="container">
+    <div class="service-category-head">
+      <h2>خدمات مو</h2> <!-- عنوان دسته -->
+      <p>از کوتاهی و استایل روزانه تا رنگ، کراتین و ترمیم تخصصی مو</p> <!-- توضیحات دسته -->
+    </div>
+    <div class="services-grid">
+      <!-- کارت خدمت: کوتاهی و کوپ زنانه -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/haircut.png" alt="کوتاهی و کوپ زنانه"></div> <!-- تصویر خدمت -->
+        <h3>کوتاهی و کوپ (زنانه)</h3> <!-- عنوان خدمت -->
+        <p>کوتاهی مو متناسب با فرم صورت شما</p> <!-- توضیح خدمت -->
+        <div class="service-duration">⏱ ۳۰ تا ۴۵ دقیقه</div> <!-- مدت زمان خدمت -->
+        <div class="service-card-foot">
+          <span class="price-now">از ۲۵۰,۰۰۰ تومان</span> <!-- قیمت -->
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a> <!-- دکمه رزرو -->
+        </div>
+      </article>
+      <!-- کارت خدمت: براشینگ و سشوار -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/hairservice.png" alt="براشینگ و سشوار"></div>
+        <h3>براشینگ و سشوار</h3>
+        <p>حجم‌دهی و استایل روزانه مو با براشینگ حرفه‌ای</p>
+        <div class="service-duration">⏱ ۳۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now">از ۱۸۰,۰۰۰ تومان</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: شینیون و استایل مو -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/shinion.png" alt="شینیون و استایل مو"></div>
+        <h3>شینیون و استایل مو (روزانه/مجلسی)</h3>
+        <p>شینیون مناسب مهمانی و مراسم با ماندگاری بالا</p>
+        <div class="service-duration">⏱ ۴۵ تا ۹۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span> <!-- برچسب نیاز به مشاوره -->
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: رنگ و لایت مو -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/colorlight.png" alt="رنگ و لایت مو"></div>
+        <h3>رنگ و لایت مو</h3>
+        <p>رنگ کامل، ریشه، مش، هایلایت/لولایت، آمبره و بالیاژ</p>
+        <div class="service-duration">⏱ ۱۲۰ تا ۱۸۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: دکلره و روشن کردن مو -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/bleond.png" alt="دکلره و روشن کردن مو"></div>
+        <h3>دکلره و تکنیک‌های روشن کردن مو</h3>
+        <p>روشن کردن اصولی مو همراه با ترمیم و اصلاح رنگ</p>
+        <div class="service-duration">⏱ ۹۰ تا ۱۵۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: کراتین / صافی و احیای مو -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/keratin.png" alt="کراتین و صافی مو"></div>
+        <h3>کراتین / صافی و احیای مو</h3>
+        <p>صاف‌کردن و ترمیم عمقی مو با ماندگاری بلندمدت</p>
+        <div class="service-duration">⏱ ۱۸۰ تا ۲۴۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: ماسک، آبرسانی و اسکالپ‌تراپی مو -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/spa.png" alt="ماسک و آبرسانی مو"></div>
+        <h3>ماسک، آبرسانی و اسکالپ‌تراپی مو</h3>
+        <p>تقویت و آبرسانی عمقی مو و پوست سر</p>
+        <div class="service-duration">⏱ ۴۵ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now">از ۲۲۰,۰۰۰ تومان</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: اکستنشن و بافت مو -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/extension.png" alt="اکستنشن و بافت مو"></div>
+        <h3>اکستنشن و بافت مو</h3>
+        <p>افزایش طول و حجم مو یا بافت‌های تزئینی مجلسی</p>
+        <div class="service-duration">⏱ ۹۰ تا ۱۸۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== بخش خدمات ناخن ========== -->
+<section class="service-category alt-bg" id="cat-nails">
+  <div class="container">
+    <div class="service-category-head">
+      <h2>خدمات ناخن</h2>
+      <p>مانیکور، پدیکور، کاشت و طراحی ناخن</p>
+    </div>
+    <div class="services-grid">
+      <!-- کارت خدمت: مانیکور -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/nail2.png" alt="مانیکور"></div>
+        <h3>مانیکور</h3>
+        <p>مراقبت و زیبایی کامل ناخن و پوست دست</p>
+        <div class="service-duration">⏱ ۴۵ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now">از ۱۵۰,۰۰۰ تومان</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: پدیکور -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/nail2.png" alt="پدیکور"></div>
+        <h3>پدیکور</h3>
+        <p>مراقبت و زیبایی کامل ناخن و پوست پا</p>
+        <div class="service-duration">⏱ ۵۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now">از ۱۸۰,۰۰۰ تومان</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: لاک معمولی / ژلیش -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/gallery1.png" alt="لاک ژلیش"></div>
+        <h3>لاک معمولی / ژلیش</h3>
+        <p>لاک با ماندگاری بالا و رنگ‌بندی متنوع</p>
+        <div class="service-duration">⏱ ۳۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now">از ۱۲۰,۰۰۰ تومان</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: کاشت ناخن -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/nailservice.png" alt="کاشت ناخن"></div>
+        <h3>کاشت ناخن (پودر/ژل)</h3>
+        <p>کاشت ناخن با فرم و طول دلخواه شما</p>
+        <div class="service-duration">⏱ ۹۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: ترمیم و ریموو ناخن -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/gallery1.png" alt="ترمیم و ریموو ناخن"></div>
+        <h3>ترمیم و ریموو ناخن</h3>
+        <p>ترمیم کاشت قبلی یا پاک‌سازی کامل و ایمن ناخن</p>
+        <div class="service-duration">⏱ ۴۵ تا ۶۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now">از ۱۳۰,۰۰۰ تومان</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: طراحی و دیزاین ناخن -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/nailservice.png" alt="طراحی ناخن"></div>
+        <h3>طراحی و دیزاین ناخن</h3>
+        <p>طراحی‌های اختصاصی و مجلسی روی ناخن</p>
+        <div class="service-duration">⏱ ۳۰ تا ۶۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== بخش ابرو و مژه ========== -->
+<section class="service-category" id="cat-brows">
+  <div class="container">
+    <div class="service-category-head">
+      <h2>ابرو و مژه</h2>
+      <p>فرم‌دهی، لیفت و اکستنشن ابرو و مژه</p>
+    </div>
+    <div class="services-grid">
+      <!-- کارت خدمت: اصلاح و فرم‌دهی ابرو -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/lash.png" alt="اصلاح و فرم‌دهی ابرو"></div>
+        <h3>اصلاح و فرم‌دهی ابرو</h3>
+        <p>فرم‌دهی متناسب با فرم صورت شما</p>
+        <div class="service-duration">⏱ ۲۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now">از ۹۰,۰۰۰ تومان</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: رنگ ابرو -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/lash.png" alt="رنگ ابرو"></div>
+        <h3>رنگ ابرو</h3>
+        <p>پرپشت و متراکم‌تر نشان دادن ابرو با رنگ تخصصی</p>
+        <div class="service-duration">⏱ ۱۵ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now">از ۷۰,۰۰۰ تومان</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: لیفت ابرو -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/eyeservice.png" alt="لیفت ابرو"></div>
+        <h3>لیفت ابرو</h3>
+        <p>مرتب و رو به بالا نگه‌داشتن طبیعی موهای ابرو</p>
+        <div class="service-duration">⏱ ۴۵ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: لیفت و لمینت مژه -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/eye2.png" alt="لیفت و لمینت مژه"></div>
+        <h3>لیفت و لمینت مژه</h3>
+        <p>فر و حجم طبیعی مژه بدون نیاز به اکستنشن</p>
+        <div class="service-duration">⏱ ۶۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now">از ۳۵۰,۰۰۰ تومان</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: اکستنشن مژه -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/eye2.png" alt="اکستنشن مژه"></div>
+        <h3>اکستنشن مژه (کلاسیک/والیوم)</h3>
+        <p>مژه‌های بلند و حجیم متناسب با سلیقه شما</p>
+        <div class="service-duration">⏱ ۹۰ تا ۱۲۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== بخش میکاپ و خدمات عروس ========== -->
+<section class="service-category alt-bg" id="cat-makeup">
+  <div class="container">
+    <div class="service-category-head">
+      <h2>میکاپ و خدمات عروس</h2>
+      <p>میکاپ روز و مجلسی تا پکیج کامل عروس</p>
+    </div>
+    <div class="services-grid">
+      <!-- کارت خدمت: میکاپ روز و مجلسی -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/gallery4.png" alt="میکاپ روز و مجلسی"></div>
+        <h3>میکاپ روز و مجلسی</h3>
+        <p>میکاپ طبیعی روزانه یا میکاپ کامل برای مهمانی</p>
+        <div class="service-duration">⏱ ۴۵ تا ۹۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now">از ۳۵۰,۰۰۰ تومان</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: گریم تخصصی -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/makeup2.png" alt="گریم تخصصی"></div>
+        <h3>گریم تخصصی</h3>
+        <p>گریم برای عکاسی، فیلم و مراسم خاص</p>
+        <div class="service-duration">⏱ ۶۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: میکاپ و شینیون عروس -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/brideservice.png" alt="میکاپ و شینیون عروس"></div>
+        <h3>میکاپ و شینیون عروس (پکیج کامل)</h3>
+        <p>پکیج کامل عروس شامل میکاپ، شینیون و خدمات جانبی</p>
+        <div class="service-duration">⏱ ۱۸۰ تا ۲۴۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: تست عروس / مشاوره قبل از مراسم -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/aros2.png" alt="تست عروس و مشاوره"></div>
+        <h3>تست عروس / مشاوره قبل از مراسم</h3>
+        <p>جلسه تست میکاپ و مشاوره پیش از روز مراسم</p>
+        <div class="service-duration">⏱ ۴۵ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now">از ۲۰۰,۰۰۰ تومان</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== بخش پوست و پاکسازی ========== -->
+<section class="service-category" id="cat-skin">
+  <div class="container">
+    <div class="service-category-head">
+      <h2>پوست و پاکسازی</h2>
+      <p>پاکسازی، آبرسانی و مراقبت تخصصی پوست</p>
+    </div>
+    <div class="services-grid">
+      <!-- کارت خدمت: پاکسازی و فیشیال -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/skinservice.png" alt="پاکسازی و فیشیال"></div>
+        <h3>پاکسازی و فیشیال</h3>
+        <p>پاکسازی عمقی منافذ پوست همراه با فیشیال</p>
+        <div class="service-duration">⏱ ۶۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now">از ۳۰۰,۰۰۰ تومان</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: آبرسانی و ماسک تخصصی صورت -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/gallery3.png" alt="آبرسانی و ماسک تخصصی"></div>
+        <h3>آبرسانی و ماسک تخصصی صورت</h3>
+        <p>آبرسانی عمیق و شادابی فوری پوست صورت</p>
+        <div class="service-duration">⏱ ۴۵ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now">از ۲۵۰,۰۰۰ تومان</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: میکرودرم / هیدرودرمی -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/skinservice.png" alt="میکرودرم و هیدرودرمی"></div>
+        <h3>میکرودرم / هیدرودرمی</h3>
+        <p>لایه‌برداری و جوان‌سازی پوست با دستگاه تخصصی</p>
+        <div class="service-duration">⏱ ۴۵ تا ۶۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== بخش وکس و اپیلاسیون ========== -->
+<section class="service-category alt-bg" id="cat-wax">
+  <div class="container">
+    <div class="service-category-head">
+      <h2>وکس و اپیلاسیون</h2>
+      <p>حذف موهای زائد صورت و بدن به‌صورت اصولی</p>
+    </div>
+    <div class="services-grid">
+      <!-- کارت خدمت: وکس صورت -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/vaks.png" alt="وکس صورت"></div>
+        <h3>وکس صورت</h3>
+        <p>حذف موهای زائد صورت با وکس مخصوص پوست حساس</p>
+        <div class="service-duration">⏱ ۲۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now">از ۸۰,۰۰۰ تومان</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: اپیلاسیون بدن -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/vaks2.png" alt="اپیلاسیون بدن"></div>
+        <h3>اپیلاسیون بدن (کامل/نیمه)</h3>
+        <p>اپیلاسیون بدن به‌صورت کامل یا برای نواحی خاص</p>
+        <div class="service-duration">⏱ ۴۵ تا ۹۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== بخش تاتو و آرایش دائم ========== -->
+<section class="service-category" id="cat-tattoo">
+  <div class="container">
+    <div class="service-category-head">
+      <h2>تاتو و آرایش دائم</h2>
+      <p>میکروبلیدینگ، شیدینگ و ریموو تاتو</p>
+    </div>
+    <div class="services-grid">
+      <!-- کارت خدمت: میکروبلیدینگ ابرو -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/micro1.png" alt="میکروبلیدینگ ابرو"></div>
+        <h3>میکروبلیدینگ / میکروپیگمنتیشن ابرو</h3>
+        <p>طراحی طبیعی و ماندگار ابرو تار به تار</p>
+        <div class="service-duration">⏱ ۹۰ تا ۱۲۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: شیدینگ لب / خط چشم -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/micro2.png" alt="شیدینگ لب و خط چشم"></div>
+        <h3>شیدینگ لب / خط چشم</h3>
+        <p>رنگ و فرم ماندگار لب یا خط چشم دائم</p>
+        <div class="service-duration">⏱ ۹۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+      <!-- کارت خدمت: ریموو تاتو -->
+      <article class="service-card">
+        <div class="service-card-img"><img src="images/tatto.png" alt="ریموو تاتو"></div>
+        <h3>ریموو تاتو / آرایش دائم</h3>
+        <p>کم‌رنگ کردن یا حذف اصولی کار قبلی</p>
+        <div class="service-duration">⏱ ۴۵ تا ۶۰ دقیقه</div>
+        <div class="service-card-foot">
+          <span class="price-now consult-badge">نیاز به مشاوره</span>
+          <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== نوار دعوت به اقدام (CTA) ========== -->
+<section class="cta-strip">
+  <div class="container cta-strip-inner">
+    <div>
+      <h3>آماده رزرو نوبت هستید؟</h3> <!-- عنوان دعوت -->
+      <p>از طریق فرم آنلاین رزرو کنید یا مستقیم با تیم مرسانا تماس بگیرید.</p> <!-- توضیح دعوت -->
+    </div>
+    <a href="booking.html" class="btn btn-primary">رزرو آنلاین نوبت</a> <!-- دکمه دعوت -->
+  </div>
+</section>
+
+<!-- ========== فوتر سایت ========== -->
+<footer class="site-footer" id="contact">
+  <div class="container footer-grid">
+    <!-- ستون اول: برند و توضیحات -->
+    <div class="footer-col footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">✿</span>
+        <span class="logo-text">مرسانا<small>سالن زیبایی و فروشگاه آرایشی</small></span>
+      </a>
+      <p>مرسانا هم سالن زیبایی با خدمات مو، ناخن، ابرو و مژه، میکاپ و عروس است، هم فروشگاه آنلاین لوازم آرایشی اورجینال زنانه.</p> <!-- توضیح درباره برند -->
+    </div>
+
+    <!-- ستون دوم: دسترسی سریع -->
+    <div class="footer-col">
+      <h5>دسترسی سریع</h5>
+      <a href="index.html">خانه</a>
+      <a href="services.html">خدمات</a>
+      <a href="products.html">محصولات</a>
+      <a href="brands.html">برندها</a>
+      <a href="offers.html">تخفیف‌ها</a>
+      <a href="about.html">درباره ما</a>
+    </div>
+
+    <!-- ستون سوم: دسته‌بندی خدمات -->
+    <div class="footer-col">
+      <h5>دسته‌بندی خدمات</h5>
+      <a href="services.html#cat-hair">خدمات مو</a> <!-- لینک به بخش خدمات مو -->
+      <a href="services.html#cat-nails">خدمات ناخن</a> <!-- لینک به بخش خدمات ناخن -->
+      <a href="services.html#cat-brows">ابرو و مژه</a> <!-- لینک به بخش ابرو و مژه -->
+      <a href="services.html#cat-makeup">میکاپ و عروس</a> <!-- لینک به بخش میکاپ و عروس -->
+    </div>
+
+    <!-- ستون چهارم: اطلاعات تماس -->
+    <div class="footer-col">
+      <h5>تماس با ما</h5>
+      <p>اسلامشهر، خیابان امام خمینی، نرسیده به میدان نماز</p> <!-- آدرس -->
+      <p dir="ltr">۰۲۱-۵۶۸۰۰۰۰۰</p> <!-- تلفن (چپ‌چین برای نمایش اعداد) -->
+      <p>info@mersana-beauty.ir</p> <!-- ایمیل -->
+    </div>
+  </div>
+
+  <!-- بخش پایانی فوتر با کپی‌رایت -->
+  <div class="footer-bottom">
+    <p>© 1405 مرسانا بیوتی. تمامی حقوق محفوظ است.</p>
+  </div>
+</footer>
+
+</body>
+</html>

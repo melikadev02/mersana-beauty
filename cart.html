@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"> <!-- کدگذاری کاراکترهای فارسی -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- تنظیم برای نمایش در موبایل -->
+<title>سبد خرید | مرسانا بیوتی</title> <!-- عنوان صفحه -->
+<link rel="preconnect" href="https://fonts.googleapis.com"> <!-- پیش‌اتصال برای بارگذاری سریع فونت -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- پیش‌اتصال برای بارگذاری سریع فونت -->
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"> <!-- بارگذاری فونت وزیرمتن -->
+<link rel="stylesheet" href="style.css"> <!-- لینک به فایل استایل CSS -->
+</head>
+<body>
+
+<!-- نوار بالای سایت با پیام تبلیغاتی -->
+<div class="topbar">
+  <p>🌸 رزرو آنلاین نوبت خدمات آرایشگری &nbsp;|&nbsp; ارسال رایگان برای خریدهای بالای ۵۰۰ هزار تومان</p>
+</div>
+
+<!-- هدر سایت شامل لوگو، منو و آیکون‌ها -->
+<header class="site-header">
+  <div class="container header-inner">
+    <!-- لوگو با لینک به صفحه اصلی -->
+    <a href="index.html" class="logo">
+      <span class="logo-mark">✿</span> <!-- آیکون گل -->
+      <span class="logo-text">مرسانا<small>سالن زیبایی و فروشگاه آرایشی</small></span> <!-- نام برند با زیرنویس -->
+    </a>
+
+    <!-- منوی اصلی -->
+    <nav class="main-nav">
+      <a href="index.html">خانه</a> <!-- لینک به صفحه اصلی -->
+      <a href="services.html">خدمات</a> <!-- لینک به صفحه خدمات -->
+      <a href="products.html">محصولات</a> <!-- لینک به صفحه محصولات -->
+      <a href="brands.html">برندها</a> <!-- لینک به صفحه برندها -->
+      <a href="offers.html">تخفیف‌ها</a> <!-- لینک به صفحه تخفیف‌ها -->
+      <a href="about.html">درباره ما</a> <!-- لینک به صفحه درباره ما -->
+      <a href="contact.html">تماس با ما</a> <!-- لینک به صفحه تماس با ما -->
+    </nav>
+
+    <!-- آیکون‌های سمت راست هدر -->
+    <div class="header-icons">
+      <!-- دکمه جستجو با لینک به پنل جستجو -->
+      <a href="#search-panel" class="icon-btn" aria-label="جستجو">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> <!-- آیکون ذره‌بین -->
+      </a>
+      <!-- دکمه حساب کاربری -->
+      <button class="icon-btn" aria-label="حساب کاربری">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg> <!-- آیکون پروفایل -->
+      </button>
+      <!-- دکمه سبد خرید با تعداد -->
+      <a href="cart.html" class="icon-btn cart-btn" aria-label="سبد خرید">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg> <!-- آیکون سبد خرید -->
+        <span class="cart-badge">3</span> <!-- نشانگر تعداد محصولات در سبد -->
+      </a>
+      <!-- دکمه رزرو نوبت -->
+      <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+      <!-- دکمه خرید محصولات -->
+      <a href="products.html" class="btn btn-primary btn-small">خرید محصولات</a>
+    </div>
+  </div>
+</header>
+
+<!-- پنل جستجوی سراسری (با لینک دهی target) -->
+<div class="search-panel" id="search-panel">
+  <div class="search-panel-inner">
+    <!-- فرم جستجو -->
+    <form class="search-form" action="products.html" method="get">
+      <input type="text" placeholder="جستجوی محصول یا خدمت..."> <!-- فیلد ورودی جستجو -->
+      <button type="submit" class="btn btn-primary btn-small">جستجو</button> <!-- دکمه ارسال جستجو -->
+      <a href="#" class="search-close" aria-label="بستن">✕</a> <!-- دکمه بستن پنل -->
+    </form>
+    <!-- جستجوی سریع با پیشنهادات -->
+    <div class="search-quick">
+      <span>پیشنهادی:</span>
+      <a href="services.html#cat-hair">خدمات مو</a> <!-- لینک به بخش خدمات مو -->
+      <a href="services.html#cat-makeup">میکاپ و عروس</a> <!-- لینک به بخش میکاپ و عروس -->
+      <a href="products.html">محصولات پوست</a> <!-- لینک به محصولات پوست -->
+      <a href="offers.html">تخفیف‌های امروز</a> <!-- لینک به تخفیف‌ها -->
+    </div>
+  </div>
+</div>
+
+<!-- بخش بردکرامب (مسیر صفحه) -->
+<div class="breadcrumb">
+  <div class="container">
+    <a href="index.html">خانه</a> <span>/</span> <span class="current">سبد خرید</span> <!-- نمایش مسیر فعلی -->
+  </div>
+</div>
+
+<!-- هیرو صفحه سبد خرید -->
+<section class="page-hero">
+  <div class="container">
+    <p class="section-eyebrow">فروشگاه مرسانا</p> <!-- برچسب بالای تیتر -->
+    <h1>سبد خرید شما</h1> <!-- تیتر اصلی -->
+    <p class="page-hero-sub">محصولات انتخابی خود را بررسی کنید و سفارش را نهایی کنید.</p> <!-- توضیحات زیر تیتر -->
+  </div>
+</section>
+
+<!-- ========== صفحه سبد خرید ========== -->
+<section class="cart-page">
+  <div class="container cart-page-grid">
+    <!-- ستون سمت چپ: لیست محصولات سبد خرید -->
+    <div>
+      <div class="cart-list">
+        <!-- ردیف محصول: کانسیلر -->
+        <div class="cart-row">
+          <div class="cart-row-img"><img src="images/cunceler.png" alt="کانسیلر"></div> <!-- تصویر محصول -->
+          <div class="cart-row-info">
+            <h4>کانسیلر مایع 24 ساعته کامفیز</h4> <!-- نام محصول -->
+            <span>پوشش کامل نواقص و 24 ساعته</span> <!-- توضیح محصول -->
+          </div>
+          <div class="cart-row-qty">
+            <button type="button" aria-label="کم کردن">−</button> <!-- دکمه کاهش تعداد -->
+            <span>1</span> <!-- تعداد -->
+            <button type="button" aria-label="زیاد کردن">+</button> <!-- دکمه افزایش تعداد -->
+          </div>
+          <span class="cart-row-price">۲۹۰,۰۰۰ تومان</span> <!-- قیمت -->
+          <a href="cart.html" class="cart-row-remove" aria-label="حذف">✕</a> <!-- دکمه حذف -->
+        </div>
+        <!-- ردیف محصول: رژ لب مات -->
+        <div class="cart-row">
+          <div class="cart-row-img"><img src="images/mattelipstick.png" alt="رژ لب مات"></div>
+          <div class="cart-row-info">
+            <h4>رژ لب مات</h4>
+            <span>ماندگاری بالا با رنگ‌های متنوع</span>
+          </div>
+          <div class="cart-row-qty">
+            <button type="button" aria-label="کم کردن">−</button>
+            <span>2</span>
+            <button type="button" aria-label="زیاد کردن">+</button>
+          </div>
+          <span class="cart-row-price">۳۷۰,۰۰۰ تومان</span>
+          <a href="cart.html" class="cart-row-remove" aria-label="حذف">✕</a>
+        </div>
+        <!-- ردیف محصول: عطر زنانه لوکس -->
+        <div class="cart-row">
+          <div class="cart-row-img"><img src="images/perfum.png" alt="عطر زنانه لوکس"></div>
+          <div class="cart-row-info">
+            <h4>عطر زنانه لوکس</h4>
+            <span>رایحه‌ای ماندگار و لوکس برای هر مناسبت</span>
+          </div>
+          <div class="cart-row-qty">
+            <button type="button" aria-label="کم کردن">−</button>
+            <span>1</span>
+            <button type="button" aria-label="زیاد کردن">+</button>
+          </div>
+          <span class="cart-row-price">۴۵۰,۰۰۰ تومان</span>
+          <a href="cart.html" class="cart-row-remove" aria-label="حذف">✕</a>
+        </div>
+      </div>
+      <!-- پیام ادامه خرید -->
+      <p class="cart-empty-note">می‌خواهید محصول بیشتری اضافه کنید؟ <a href="products.html" style="color:var(--rose-700); font-weight:700;">مشاهده محصولات ←</a></p>
+    </div>
+
+    <!-- ستون سمت راست: خلاصه سفارش -->
+    <aside class="cart-summary">
+      <h3>خلاصه سفارش</h3> <!-- عنوان خلاصه سفارش -->
+
+      <!-- بخش کد تخفیف -->
+      <div class="cart-promo">
+        <input type="text" placeholder="کد تخفیف"> <!-- فیلد ورودی کد تخفیف -->
+        <a href="cart.html" class="btn btn-outline btn-small">اعمال</a> <!-- دکمه اعمال کد تخفیف -->
+      </div>
+
+      <!-- ردیف‌های محاسبه قیمت -->
+      <div class="cart-summary-row"><span>جمع کالاها (۴ قلم)</span><span>۱,۴۸۰,۰۰۰ تومان</span></div> <!-- جمع کالاها -->
+      <div class="cart-summary-row"><span>هزینه ارسال</span><span>رایگان</span></div> <!-- هزینه ارسال -->
+
+      <!-- جمع کل -->
+      <div class="cart-summary-total"><span>مبلغ قابل پرداخت</span><span>۱,۴۸۰,۰۰۰ تومان</span></div>
+
+      <!-- دکمه ثبت سفارش -->
+      <a href="#order-confirmed" class="btn btn-primary">تایید نهایی و ثبت سفارش</a> <!-- لینک به مودال تایید سفارش -->
+      <!-- دکمه ادامه خرید -->
+      <a href="products.html" class="btn btn-ghost" style="width:100%; justify-content:center; margin-top:8px;">ادامه خرید</a>
+    </aside>
+  </div>
+</section>
+
+<!-- ========== فوتر سایت ========== -->
+<footer class="site-footer" id="contact">
+  <div class="container footer-grid">
+    <!-- ستون اول: برند و توضیحات -->
+    <div class="footer-col footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">✿</span>
+        <span class="logo-text">مرسانا<small>سالن زیبایی و فروشگاه آرایشی</small></span>
+      </a>
+      <p>مرسانا هم سالن زیبایی با خدمات مو، ناخن، ابرو و مژه، میکاپ و عروس است، هم فروشگاه آنلاین لوازم آرایشی اورجینال زنانه.</p> <!-- توضیح درباره برند -->
+    </div>
+
+    <!-- ستون دوم: دسترسی سریع -->
+    <div class="footer-col">
+      <h5>دسترسی سریع</h5>
+      <a href="index.html">خانه</a>
+      <a href="services.html">خدمات</a>
+      <a href="products.html">محصولات</a>
+      <a href="brands.html">برندها</a>
+      <a href="offers.html">تخفیف‌ها</a>
+      <a href="about.html">درباره ما</a>
+    </div>
+
+    <!-- ستون سوم: خدمات محبوب -->
+    <div class="footer-col">
+      <h5>خدمات محبوب</h5>
+      <a href="services.html#cat-hair">خدمات مو</a> <!-- لینک به بخش خدمات مو -->
+      <a href="services.html#cat-nails">خدمات ناخن</a> <!-- لینک به بخش خدمات ناخن -->
+      <a href="services.html#cat-makeup">میکاپ و عروس</a> <!-- لینک به بخش میکاپ و عروس -->
+      <a href="booking.html">رزرو آنلاین نوبت</a> <!-- لینک به صفحه رزرو -->
+    </div>
+
+    <!-- ستون چهارم: اطلاعات تماس -->
+    <div class="footer-col">
+      <h5>تماس با ما</h5>
+      <p>اسلامشهر، خیابان امام خمینی، نرسیده به میدان نماز</p> <!-- آدرس -->
+      <p dir="ltr">۰۲۱-۵۶۸۰۰۰۰۰</p> <!-- تلفن (چپ‌چین برای نمایش اعداد) -->
+      <p>info@mersana-beauty.ir</p> <!-- ایمیل -->
+    </div>
+  </div>
+
+  <!-- بخش پایانی فوتر با کپی‌رایت -->
+  <div class="footer-bottom">
+    <p>© 1405 مرسانا بیوتی. تمامی حقوق محفوظ است.</p>
+  </div>
+</footer>
+
+<!-- مودال تایید سفارش (بعد از ثبت سفارش) که با لینک دهی target نمایش داده می‌شود -->
+<div class="booking-modal" id="order-confirmed">
+  <div class="booking-modal-inner">
+    <span class="modal-icon">✓</span> <!-- آیکون تیک موفقیت -->
+    <h3>سفارش شما ثبت شد!</h3> <!-- عنوان مودال -->
+    <p>سفارش شما با موفقیت ثبت شد. همکاران ما پیش از ارسال با شما تماس خواهند گرفت.</p> <!-- توضیح مودال -->
+    <a href="index.html" class="btn btn-primary btn-small">بازگشت به صفحه اصلی</a> <!-- دکمه بازگشت به خانه -->
+  </div>
+</div>
+
+</body>
+</html>

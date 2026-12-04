@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"> <!-- کدگذاری کاراکترهای فارسی -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- تنظیم برای نمایش در موبایل -->
+<title>تماس با ما | مرسانا بیوتی</title> <!-- عنوان صفحه -->
+<link rel="preconnect" href="https://fonts.googleapis.com"> <!-- پیش‌اتصال برای بارگذاری سریع فونت -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- پیش‌اتصال برای بارگذاری سریع فونت -->
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"> <!-- بارگذاری فونت وزیرمتن -->
+<link rel="stylesheet" href="style.css"> <!-- لینک به فایل استایل CSS -->
+</head>
+<body>
+
+<!-- نوار بالای سایت با پیام تبلیغاتی -->
+<div class="topbar">
+  <p>🌸 رزرو آنلاین نوبت خدمات آرایشگری &nbsp;|&nbsp; ارسال رایگان برای خریدهای بالای ۵۰۰ هزار تومان</p>
+</div>
+
+<!-- هدر سایت شامل لوگو، منو و آیکون‌ها -->
+<header class="site-header">
+  <div class="container header-inner">
+    <!-- لوگو با لینک به صفحه اصلی -->
+    <a href="index.html" class="logo">
+      <span class="logo-mark">✿</span> <!-- آیکون گل -->
+      <span class="logo-text">مرسانا<small>سالن زیبایی و فروشگاه آرایشی</small></span> <!-- نام برند با زیرنویس -->
+    </a>
+
+    <!-- منوی اصلی -->
+    <nav class="main-nav">
+      <a href="index.html">خانه</a> <!-- لینک به صفحه اصلی -->
+      <a href="services.html">خدمات</a> <!-- لینک به صفحه خدمات -->
+      <a href="products.html">محصولات</a> <!-- لینک به صفحه محصولات -->
+      <a href="brands.html">برندها</a> <!-- لینک به صفحه برندها -->
+      <a href="offers.html">تخفیف‌ها</a> <!-- لینک به صفحه تخفیف‌ها -->
+      <a href="about.html">درباره ما</a> <!-- لینک به صفحه درباره ما -->
+      <a href="contact.html" class="active">تماس با ما</a> <!-- لینک به صفحه تماس با ما (فعال) -->
+    </nav>
+
+    <!-- آیکون‌های سمت راست هدر -->
+    <div class="header-icons">
+      <!-- دکمه جستجو با لینک به پنل جستجو -->
+      <a href="#search-panel" class="icon-btn" aria-label="جستجو">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> <!-- آیکون ذره‌بین -->
+      </a>
+      <!-- دکمه حساب کاربری -->
+      <button class="icon-btn" aria-label="حساب کاربری">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg> <!-- آیکون پروفایل -->
+      </button>
+      <!-- دکمه سبد خرید با تعداد -->
+      <a href="cart.html" class="icon-btn cart-btn" aria-label="سبد خرید">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg> <!-- آیکون سبد خرید -->
+        <span class="cart-badge">2</span> <!-- نشانگر تعداد محصولات در سبد -->
+      </a>
+      <!-- دکمه رزرو نوبت -->
+      <a href="booking.html" class="btn btn-outline btn-small">رزرو نوبت</a>
+      <!-- دکمه خرید محصولات -->
+      <a href="products.html" class="btn btn-primary btn-small">خرید محصولات</a>
+    </div>
+  </div>
+</header>
+
+<!-- پنل جستجوی سراسری (با لینک دهی target) -->
+<div class="search-panel" id="search-panel">
+  <div class="search-panel-inner">
+    <!-- فرم جستجو -->
+    <form class="search-form" action="products.html" method="get">
+      <input type="text" placeholder="جستجوی محصول یا خدمت..."> <!-- فیلد ورودی جستجو -->
+      <button type="submit" class="btn btn-primary btn-small">جستجو</button> <!-- دکمه ارسال جستجو -->
+      <a href="#" class="search-close" aria-label="بستن">✕</a> <!-- دکمه بستن پنل -->
+    </form>
+    <!-- جستجوی سریع با پیشنهادات -->
+    <div class="search-quick">
+      <span>پیشنهادی:</span>
+      <a href="services.html#cat-hair">خدمات مو</a> <!-- لینک به بخش خدمات مو -->
+      <a href="services.html#cat-makeup">میکاپ و عروس</a> <!-- لینک به بخش میکاپ و عروس -->
+      <a href="products.html">محصولات پوست</a> <!-- لینک به محصولات پوست -->
+      <a href="offers.html">تخفیف‌های امروز</a> <!-- لینک به تخفیف‌ها -->
+    </div>
+  </div>
+</div>
+
+<!-- بخش بردکرامب (مسیر صفحه) -->
+<div class="breadcrumb">
+  <div class="container">
+    <a href="index.html">خانه</a> <span>/</span> <span class="current">تماس با ما</span> <!-- نمایش مسیر فعلی -->
+  </div>
+</div>
+
+<!-- هیرو صفحه تماس با ما -->
+<section class="page-hero">
+  <div class="container">
+    <p class="section-eyebrow">در ارتباط باشید</p> <!-- برچسب بالای تیتر -->
+    <h1>تماس با مرسانا</h1> <!-- تیتر اصلی -->
+    <p class="page-hero-sub">سوالی درباره رزرو نوبت یا سفارش دارید، یا می‌خواهید محصول برند خود را در مرسانا عرضه کنید؟ برای ما پیام بگذارید.</p> <!-- توضیحات زیر تیتر -->
+  </div>
+</section>
+
+<!-- ========== کارت‌های اطلاعات تماس ========== -->
+<section class="contact-cards">
+  <div class="container contact-cards-grid">
+    <!-- کارت آدرس -->
+    <div class="contact-card">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7Z"/></svg> <!-- آیکون مکان -->
+      <h4>آدرس انبار</h4> <!-- عنوان -->
+      <p>اسلامشهر، خیابان امام خمینی، نرسیده به میدان نماز</p> <!-- توضیح -->
+    </div>
+    <!-- کارت تلفن -->
+    <div class="contact-card">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92Z"/></svg> <!-- آیکون تلفن -->
+      <h4>تلفن</h4>
+      <p dir="ltr">۰۲۱-۵۶۸۰۰۰۰۰</p> <!-- تلفن ثابت (چپ‌چین) -->
+      <p dir="ltr">۰۹۱۹-۰۳۶-۵۰۴۵</p> <!-- تلفن همراه (چپ‌چین) -->
+    </div>
+    <!-- کارت ایمیل -->
+    <div class="contact-card">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> <!-- آیکون ایمیل -->
+      <h4>ایمیل</h4>
+      <p>info@mersana-beauty.ir</p> <!-- آدرس ایمیل -->
+    </div>
+    <!-- کارت ساعات پاسخگویی -->
+    <div class="contact-card">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> <!-- آیکون ساعت -->
+      <h4>ساعات پاسخگویی</h4>
+      <p>هر روز هفته، ۹ صبح تا ۱۰ شب</p> <!-- ساعات کاری -->
+    </div>
+  </div>
+</section>
+
+<!-- ========== بخش اصلی تماس (فرم + نقشه) ========== -->
+<section class="contact-main">
+  <div class="container contact-main-grid">
+    <!-- فرم تماس -->
+    <form class="contact-form" action="#action-success" method="get">
+      <h3>برای ما پیام بگذارید</h3> <!-- عنوان فرم -->
+
+      <div class="form-row">
+        <div class="form-field">
+          <label>نام و نام‌خانوادگی</label> <!-- برچسب فیلد -->
+          <input type="text" placeholder="نام شما" required> <!-- فیلد ورودی نام -->
+        </div>
+        <div class="form-field">
+          <label>شماره تماس</label> <!-- برچسب فیلد -->
+          <input type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required> <!-- فیلد ورودی تلفن -->
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>موضوع</label> <!-- برچسب فیلد -->
+        <select> <!-- انتخاب موضوع -->
+          <option>سوال درباره رزرو نوبت</option>
+          <option>سوال درباره سفارش</option>
+          <option>عرضه محصول در مرسانا</option>
+          <option>گزارش مشکل</option>
+          <option>سایر موارد</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>پیام شما</label> <!-- برچسب فیلد -->
+        <textarea rows="5" placeholder="پیام خود را بنویسید..." required></textarea> <!-- فیلد متن پیام -->
+      </div>
+
+      <button type="submit" class="btn btn-primary">ارسال پیام</button> <!-- دکمه ارسال -->
+    </form>
+
+    <!-- نقشه گوگل -->
+    <div class="contact-map">
+      <iframe
+        src="https://www.google.com/maps?q=اسلامشهر،+خیابان+امام+خمینی&output=embed"
+        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" title="نقشه اسلامشهر"></iframe> <!-- نقشه تعبیه شده -->
+    </div>
+  </div>
+</section>
+
+<!-- ========== فوتر سایت ========== -->
+<footer class="site-footer" id="contact">
+  <div class="container footer-grid">
+    <!-- ستون اول: برند و توضیحات -->
+    <div class="footer-col footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">✿</span>
+        <span class="logo-text">مرسانا<small>سالن زیبایی و فروشگاه آرایشی</small></span>
+      </a>
+      <p>مرسانا هم سالن زیبایی با خدمات مو، ناخن، ابرو و مژه، میکاپ و عروس است، هم فروشگاه آنلاین لوازم آرایشی اورجینال زنانه.</p> <!-- توضیح درباره برند -->
+    </div>
+
+    <!-- ستون دوم: دسترسی سریع -->
+    <div class="footer-col">
+      <h5>دسترسی سریع</h5>
+      <a href="index.html">خانه</a>
+      <a href="services.html">خدمات</a>
+      <a href="products.html">محصولات</a>
+      <a href="brands.html">برندها</a>
+      <a href="offers.html">تخفیف‌ها</a>
+      <a href="about.html">درباره ما</a>
+    </div>
+
+    <!-- ستون سوم: خدمات و محصولات -->
+    <div class="footer-col">
+      <h5>خدمات و محصولات</h5>
+      <a href="services.html#cat-hair">خدمات مو</a> <!-- لینک به بخش خدمات مو -->
+      <a href="services.html#cat-makeup">میکاپ و عروس</a> <!-- لینک به بخش میکاپ و عروس -->
+      <a href="booking.html">رزرو آنلاین نوبت</a> <!-- لینک به صفحه رزرو -->
+      <a href="products.html">محصولات آرایشی</a> <!-- لینک به محصولات آرایشی -->
+      <a href="products.html">مشاهده همه محصولات ←</a> <!-- لینک به همه محصولات -->
+    </div>
+
+    <!-- ستون چهارم: اطلاعات تماس -->
+    <div class="footer-col">
+      <h5>تماس با ما</h5>
+      <p>اسلامشهر، خیابان امام خمینی، نرسیده به میدان نماز</p> <!-- آدرس -->
+      <p dir="ltr">۰۲۱-۵۶۸۰۰۰۰۰</p> <!-- تلفن (چپ‌چین برای نمایش اعداد) -->
+      <p>info@mersana-beauty.ir</p> <!-- ایمیل -->
+    </div>
+  </div>
+
+  <!-- بخش پایانی فوتر با کپی‌رایت -->
+  <div class="footer-bottom">
+    <p>© 1405 مرسانا بیوتی. تمامی حقوق محفوظ است.</p>
+  </div>
+</footer>
+
+<!-- مودال موفقیت (بعد از ارسال پیام) که با لینک دهی target نمایش داده می‌شود -->
+<div class="booking-modal" id="action-success">
+  <div class="booking-modal-inner">
+    <span class="modal-icon">✓</span> <!-- آیکون تیک موفقیت -->
+    <h3>پیام شما ارسال شد!</h3> <!-- عنوان مودال -->
+    <p>تیم مرسانا به‌زودی پیام شما را بررسی و با شما تماس می‌گیرد.</p> <!-- توضیح مودال -->
+    <a href="#" class="btn btn-primary btn-small">بستن</a> <!-- دکمه بستن -->
+  </div>
+</div>
+
+</body>
+</html>

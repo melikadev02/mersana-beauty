@@ -1,0 +1,1189 @@
+:root{
+  --rose-900: #cf8492;  /* رنگ اصلی گلبهی تیره */
+  --rose-700: #c15b7c;  /* رنگ گلبهی متوسط-تیره */
+  --rose-600: #d97e9a;  /* رنگ گلبهی متوسط */
+  --rose-400: #f0bcc9;  /* رنگ گلبهی روشن */
+  --rose-200: #fbe3e8;  /* رنگ گلبهی بسیار روشن */
+  --rose-100: #fdf2f4;  /* رنگ گلبهی تقریباً سفید */
+  --cream: #fffaf8;    /* رنگ کرم پس‌زمینه */
+  --ink: #2c1f24;      /* رنگ اصلی متن (مشکی مایل به قهوه‌ای) */
+  --ink-soft: #7c6870; /* رنگ متن ملایم (خاکستری-گلبهی) */
+  --gold: #c79a5b;     /* رنگ طلایی برای جزئیات */
+  --radius-lg: 26px;   /* شعاع گردی بزرگ */
+  --radius-md: 16px;   /* شعاع گردی متوسط */
+  --radius-sm: 10px;   /* شعاع گردی کوچک */
+  --shadow: 0 20px 45px -20px rgba(107, 44, 66, 0.22); /* سایه‌ی ملایم */
+}
+
+/* ریست کلیه‌ی المان‌ها */
+*{ box-sizing: border-box; margin:0; padding:0; }
+
+/* اسکرول نرم برای لینک‌های داخلی */
+html{ scroll-behavior: smooth; }
+
+/* استایل بدنه اصلی */
+body{
+  font-family: "Vazirmatn", Tahoma, sans-serif; /* فونت فارسی و انگلیسی */
+  color: var(--ink); /* رنگ متن از متغیر */
+  background: var(--cream); /* رنگ پس‌زمینه از متغیر */
+  line-height: 1.8; /* فاصله‌ی خطوط */
+  -webkit-font-smoothing: antialiased; /* بهبود نمایش فونت در مرورگرهای WebKit */
+}
+
+/* تصاویر: حداکثر عرض و نمایش بلوکی */
+img{ max-width: 100%; display:block; }
+/* لینک‌ها: بدون زیرخط و ارث‌بری رنگ */
+a{ text-decoration: none; color: inherit; }
+/* لیست‌ها: بدون نشانه */
+ul{ list-style:none; }
+/* دکمه‌ها: ارث‌بری فونت، نشانگر دست، بدون حاشیه و پس‌زمینه */
+button{ font-family: inherit; cursor:pointer; border:none; background:none; }
+
+/* کانتینر اصلی برای مرکزچین کردن محتوا */
+.container{
+  max-width: 1200px; /* حداکثر عرض */
+  margin: 0 auto;    /* مرکزچین افقی */
+  padding: 0 24px;   /* فاصله‌ی داخلی افقی */
+}
+
+/* ---------- عناصر مشترک ---------- */
+/* عنوان کوتاه بالای بخش‌ها (مثل برچسب) */
+.section-eyebrow{
+  color: var(--rose-600); /* رنگ از متغیر */
+  font-weight: 700;       /* ضخیم */
+  font-size: 0.85rem;     /* اندازه‌ی کوچک */
+  letter-spacing: 0.5px;  /* فاصله‌ی حروف */
+  margin-bottom: 8px;     /* فاصله‌ی پایین */
+}
+/* عنوان اصلی بخش‌ها */
+.section-title{
+  font-size: 2rem;        /* اندازه‌ی بزرگ */
+  font-weight: 800;       /* خیلی ضخیم */
+  color: var(--rose-900); /* رنگ از متغیر */
+  margin-bottom: 42px;    /* فاصله‌ی پایین */
+}
+/* کلاس برای وسط‌چین کردن متن */
+.center{ text-align:center; }
+
+/* دکمه‌ی پایه */
+.btn{
+  display:inline-flex;    /* نمایش به صورت فلکس درون‌خطی */
+  align-items:center;     /* وسط‌چین عمودی */
+  justify-content:center; /* وسط‌چین افقی */
+  gap:6px;                /* فاصله‌ی بین آیتم‌ها */
+  padding: 14px 30px;     /* فاصله‌ی داخلی */
+  border-radius: 999px;   /* گردی کامل (دکمه‌ی بیضی) */
+  font-weight: 700;       /* ضخیم */
+  font-size: 0.95rem;     /* اندازه‌ی متن */
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease; /* انیمیشن نرم */
+}
+/* دکمه‌ی اصلی (پر شده با گرادیان) */
+.btn-primary{
+  background: linear-gradient(135deg, var(--rose-600), var(--rose-700)); /* گرادیان از دو رنگ */
+  color:#fff;             /* رنگ متن سفید */
+  box-shadow: 0 12px 24px -8px rgba(182, 25, 90, 0.55); /* سایه‌ی صورتی */
+}
+/* حالت هاور دکمه‌ی اصلی */
+.btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 16px 28px -8px rgba(182, 25, 90, 0.6); }
+/* دکمه‌ی غیرفعال (فقط متن) */
+.btn-ghost{
+  color: var(--rose-900); /* رنگ از متغیر */
+  font-weight: 700;       /* ضخیم */
+  padding: 14px 6px;      /* فاصله‌ی داخلی کمتر */
+}
+/* دکمه‌ی با حاشیه (بدون پر) */
+.btn-outline{
+  border: 1.5px solid var(--rose-600); /* حاشیه‌ی صورتی */
+  color: var(--rose-700);              /* رنگ متن صورتی */
+  background: transparent;             /* پس‌زمینه شفاف */
+}
+/* حالت هاور دکمه‌ی حاشیه‌دار */
+.btn-outline:hover{ background: var(--rose-600); color:#fff; }
+/* دکمه‌ی کوچک */
+.btn-small{ padding: 10px 22px; font-size: 0.85rem; }
+
+/* ---------- نوار بالای سایت ---------- */
+.topbar{
+  background: var(--rose-900); /* پس‌زمینه صورتی تیره */
+  color: #fdeaf1;             /* رنگ متن روشن */
+  text-align:center;          /* متن وسط */
+  padding: 9px 12px;          /* فاصله‌ی داخلی */
+  font-size: 0.82rem;         /* اندازه‌ی کوچک */
+  letter-spacing: .2px;       /* فاصله‌ی حروف */
+}
+/* ---------- هدر ---------- */
+.site-header{
+  background: #fff; /* پس‌زمینه سفید برای هدر */
+  border-bottom: 1px solid var(--rose-200); /* خط جداکننده‌ی پایین هدر با رنگ گلبهی روشن */
+  position: sticky; /* هدر چسبنده هنگام اسکرول */
+  top: 0; /* چسبیدن به بالای صفحه */
+  z-index: 50; /* لایه‌ی بالاتر برای نمایش روی سایر المان‌ها */
+}
+.header-inner{
+  display:flex; /* نمایش فلکس برای چیدمان افقی */
+  align-items:center; /* وسط‌چین عمودی آیتم‌ها */
+  justify-content:space-between; /* فاصله‌ی مساوی بین آیتم‌ها */
+  padding: 16px 24px; /* فاصله‌ی داخلی عمودی و افقی */
+  gap: 20px; /* فاصله‌ی بین آیتم‌ها */
+}
+.logo{ display:flex; align-items:center; gap:10px; } /* نشان تجاری در کنار آیکون */
+.logo-mark{
+  color: var(--rose-600); /* رنگ آیکون لوگو از متغیر */
+  font-size: 1.6rem; /* اندازه‌ی آیکون */
+}
+.logo-text{
+  display:flex; /* نمایش ستونی برای متن لوگو */
+  flex-direction: column; /* چیدمان عمودی */
+  font-weight: 800; /* ضخامت فونت */
+  font-size: 1.35rem; /* اندازه‌ی متن اصلی لوگو */
+  color: var(--rose-900); /* رنگ از متغیر */
+  line-height: 1.1; /* فاصله‌ی خطوط */
+}
+.logo-text small{
+  font-weight: 500; /* ضخامت کمتر برای زیرنویس */
+  font-size: 0.62rem; /* اندازه‌ی کوچک برای زیرنویس */
+  color: var(--ink-soft); /* رنگ ملایم از متغیر */
+  letter-spacing: .3px; /* فاصله‌ی حروف */
+}
+.main-nav{
+  display:flex; /* نمایش افقی منو */
+  gap: 30px; /* فاصله‌ی بین آیتم‌های منو */
+  font-weight: 600; /* ضخامت متوسط */
+  font-size: 0.95rem; /* اندازه‌ی فونت */
+}
+.main-nav a{ position:relative; transition: color .2s; } /* لینک‌های منو با انیمیشن تغییر رنگ */
+.main-nav a:hover{ color: var(--rose-600); } /* تغییر رنگ به گلبهی هنگام هاور */
+.main-nav a.active{ color: var(--rose-700); } /* رنگ آیتم فعال منو */
+.main-nav a.active::after{
+  content:""; /* خط زیر آیتم فعال */
+  position:absolute; /* موقعیت مطلق نسبت به لینک */
+  right:0; left:0; bottom:-20px; /* قرارگیری در پایین لینک */
+  height:3px; /* ضخامت خط */
+  background: var(--rose-600); /* رنگ خط */
+  border-radius: 2px; /* گردی جزئی خط */
+}
+
+.header-icons{ display:flex; align-items:center; gap:14px; } /* آیکون‌های سمت راست هدر */
+.icon-btn{
+  width: 38px; height: 38px; /* ابعاد دکمه‌ی آیکون */
+  display:flex; align-items:center; justify-content:center; /* وسط‌چین آیکون داخل دکمه */
+  border-radius: 50%; /* گردی کامل برای دکمه */
+  color: var(--rose-900); /* رنگ آیکون */
+  transition: background .2s; /* انیمیشن تغییر پس‌زمینه */
+  position: relative; /* برای قرارگیری نشانگر تعداد */
+}
+.icon-btn:hover{ background: var(--rose-200); } /* پس‌زمینه هنگام هاور */
+.cart-btn .cart-badge{
+  position:absolute; /* موقعیت مطلق برای نشانگر تعداد */
+  top: -2px; left: -2px; /* قرارگیری در گوشه */
+  background: var(--rose-700); /* پس‌زمینه‌ی نشانگر */
+  color:#fff; /* رنگ متن سفید */
+  font-size: 0.62rem; /* اندازه‌ی کوچک */
+  font-weight: 700; /* ضخیم */
+  width: 17px; height: 17px; /* ابعاد نشانگر */
+  border-radius: 50%; /* گردی کامل */
+  display:flex; align-items:center; justify-content:center; /* وسط‌چین عدد */
+}
+
+/* ---------- هیرو ---------- */
+.hero{
+  background: linear-gradient(180deg, var(--rose-100) 0%, var(--cream) 100%); /* گرادیان از گلبهی روشن به کرم */
+  padding: 70px 0 30px; /* فاصله‌ی داخلی بالا و پایین */
+  overflow: hidden; /* مخفی کردن محتوای سرریز */
+}
+.hero-inner{
+  display:grid; /* نمایش گرید برای چیدمان دوستونی */
+  grid-template-columns: 1.05fr 0.95fr; /* نسبت ستون‌ها (متن بزرگتر از تصویر) */
+  align-items:center; /* وسط‌چین عمودی محتوا */
+  gap: 50px; /* فاصله‌ی بین ستون‌ها */
+}
+.eyebrow{
+  color: var(--rose-600); /* رنگ برچسب بالا */
+  font-weight: 700; /* ضخیم */
+  margin-bottom: 14px; /* فاصله‌ی پایین */
+  font-size: 0.95rem; /* اندازه‌ی فونت */
+}
+.hero-text h1{
+  font-size: 2.9rem; /* اندازه‌ی بزرگ برای تیتر */
+  font-weight: 900; /* خیلی ضخیم */
+  line-height: 1.35; /* فاصله‌ی خطوط */
+  color: var(--ink); /* رنگ اصلی متن */
+  margin-bottom: 20px; /* فاصله‌ی پایین */
+}
+.hero-text h1 span{ color: var(--rose-600); } /* بخش رنگی تیتر */
+.hero-sub{
+  color: var(--ink-soft); /* رنگ ملایم برای زیرنویس */
+  font-size: 1.05rem; /* اندازه‌ی فونت */
+  max-width: 520px; /* حداکثر عرض */
+  margin-bottom: 30px; /* فاصله‌ی پایین */
+}
+.hero-actions{
+  display:flex; /* نمایش افقی */
+  align-items:center; /* وسط‌چین عمودی */
+  gap: 18px; /* فاصله‌ی بین آیتم‌ها */
+  margin-bottom: 36px; /* فاصله‌ی پایین */
+}
+
+.quick-search{
+  display:flex; /* نمایش افقی */
+  gap: 14px; /* فاصله‌ی بین فیلدها */
+  background:#fff; /* پس‌زمینه سفید */
+  padding: 16px; /* فاصله‌ی داخلی */
+  border-radius: var(--radius-md); /* گردی از متغیر */
+  box-shadow: var(--shadow); /* سایه از متغیر */
+  max-width: 620px; /* حداکثر عرض */
+}
+.qs-field{
+  flex:1; /* رشد برای پر کردن فضا */
+  display:flex; /* نمایش ستونی */
+  flex-direction:column; /* چیدمان عمودی */
+  gap:4px; /* فاصله‌ی بین لیبل و فیلد */
+}
+.qs-field label{
+  font-size: 0.72rem; /* اندازه‌ی کوچک برای لیبل */
+  color: var(--ink-soft); /* رنگ ملایم */
+  font-weight: 600; /* ضخیم */
+}
+.qs-field select{
+  border: 1px solid var(--rose-200); /* حاشیه‌ی گلبهی روشن */
+  border-radius: var(--radius-sm); /* گردی از متغیر */
+  padding: 9px 10px; /* فاصله‌ی داخلی */
+  font-family: inherit; /* ارث‌بری فونت از بدنه */
+  font-size: 0.85rem; /* اندازه‌ی فونت */
+  color: var(--ink); /* رنگ متن */
+  background: #fff; /* پس‌زمینه سفید */
+}
+.qs-btn{ align-self: flex-end; padding: 11px 22px; font-size: 0.85rem; } /* دکمه‌ی جستجو در پایین فیلدها */
+
+.hero-media{
+  position:relative; /* برای قرارگیری مطلق نشان‌ها */
+  border-radius: var(--radius-lg); /* گردی از متغیر */
+  overflow: visible; /* اجازه‌ی خروج نشان‌ها از کادر */
+}
+.hero-media img{
+  border-radius: var(--radius-lg); /* گردی تصویر */
+  box-shadow: var(--shadow); /* سایه از متغیر */
+  width: 100%; /* عرض کامل */
+  height: 460px; /* ارتفاع ثابت */
+  object-fit: cover; /* برش تصویر برای پر کردن کادر */
+}
+.hero-badge{
+  position:absolute; /* موقعیت مطلق نسبت به hero-media */
+  background:#fff; /* پس‌زمینه سفید */
+  border-radius: var(--radius-md); /* گردی از متغیر */
+  padding: 14px 20px; /* فاصله‌ی داخلی */
+  box-shadow: var(--shadow); /* سایه از متغیر */
+  text-align:center; /* متن وسط */
+  min-width: 110px; /* حداقل عرض */
+}
+.hero-badge strong{ display:block; color: var(--rose-700); font-size: 1.2rem; } /* عدد اصلی نشان */
+.hero-badge span{ font-size: 0.72rem; color: var(--ink-soft); } /* توضیح زیر عدد */
+.hero-badge-1{ top: 26px; right: -18px; } /* موقعیت نشان اول (بالا راست) */
+.hero-badge-2{ bottom: 26px; left: -18px; } /* موقعیت نشان دوم (پایین چپ) */
+
+.hero-dots{
+  display:flex; /* نمایش افقی نقاط */
+  justify-content:center; /* وسط‌چین */
+  gap: 8px; /* فاصله‌ی بین نقاط */
+  margin-top: 34px; /* فاصله‌ی بالا */
+}
+.dot{ width:8px; height:8px; border-radius:50%; background: var(--rose-400); } /* نقطه‌ی غیرفعال */
+.dot.active{ background: var(--rose-700); width: 22px; border-radius: 6px; } /* نقطه‌ی فعال (کشیده) */
+
+/* ---------- ویژگی‌ها ---------- */
+.features{ padding: 44px 0; border-bottom: 1px solid var(--rose-200); } /* بخش ویژگی‌ها با خط جداکننده */
+.features-grid{
+  display:grid; /* نمایش گرید */
+  grid-template-columns: repeat(4, 1fr); /* ۴ ستون مساوی */
+  gap: 24px; /* فاصله‌ی بین آیتم‌ها */
+  text-align:center; /* متن وسط */
+}
+.feature svg{ color: var(--rose-600); margin-bottom: 12px; } /* آیکون ویژگی */
+.feature h4{ font-size: 1rem; margin-bottom: 6px; } /* عنوان ویژگی */
+.feature p{ font-size: 0.82rem; color: var(--ink-soft); } /* توضیح ویژگی با رنگ ملایم */
+
+/* ---------- دسته‌بندی ---------- */
+.categories{ padding: 80px 0 60px; } /* فاصله‌ی داخلی بخش دسته‌بندی */
+.categories.alt-bg{ background: var(--rose-100); } /* پس‌زمینه متفاوت برای حالت alt */
+.category-grid{
+  display:flex; /* نمایش فلکس */
+  justify-content:center; /* وسط‌چین */
+  gap: 42px; /* فاصله‌ی بین آیتم‌ها */
+  flex-wrap: wrap; /* شکستن به خط بعد در صورت نیاز */
+}
+.category-item{
+  display:flex; /* نمایش فلکس برای چیدمان ستونی */
+  flex-direction:column; /* چیدمان عمودی */
+  align-items:center; /* وسط‌چین افقی */
+  gap: 6px; /* فاصله‌ی بین آیتم‌ها */
+  width: 140px; /* عرض ثابت برای هر دسته */
+  text-align:center; /* متن وسط */
+}
+.category-circle{
+  width: 120px; height: 120px; /* ابعاد دایره */
+  border-radius: 50%; /* گردی کامل برای دایره */
+  overflow:hidden; /* مخفی کردن محتوای خارج از دایره */
+  border: 3px solid var(--rose-200); /* حاشیه‌ی گلبهی روشن */
+  transition: border-color .25s, transform .25s; /* انیمیشن تغییر رنگ و حرکت */
+}
+.category-item:hover .category-circle{
+  border-color: var(--rose-600); /* تغییر رنگ حاشیه به گلبهی هنگام هاور */
+  transform: translateY(-4px); /* حرکت به بالا هنگام هاور */
+}
+.category-circle img{ width:100%; height:100%; object-fit:cover; } /* تصویر داخل دایره با پوشش کامل */
+.category-item span{ font-weight: 700; margin-top: 8px; } /* نام دسته با ضخامت بالا */
+.category-item small{ color: var(--rose-600); font-size: 0.75rem; font-weight: 600; } /* تعداد یا توضیح با رنگ گلبهی */
+
+/* ---------- سالن‌های محبوب ---------- */
+.best-salons{ padding: 40px 0 90px; background: var(--rose-100); } /* بخش سالن‌های محبوب با پس‌زمینه گلبهی */
+.best-salons.white-bg{ background: var(--cream); } /* حالت سفید برای پس‌زمینه */
+.salon-slider{ position: relative; } /* برای قرارگیری دکمه‌های لغزنده */
+.salon-grid{
+  display:grid; /* نمایش گرید */
+  grid-template-columns: repeat(4, 1fr); /* ۴ ستون مساوی */
+  gap: 22px; /* فاصله‌ی بین کارت‌ها */
+}
+.salon-card{
+  position:relative; /* برای قرارگیری نشان تخفیف */
+  background:#fff; /* پس‌زمینه سفید */
+  border-radius: var(--radius-md); /* گردی از متغیر */
+  padding: 14px 14px 20px; /* فاصله‌ی داخلی */
+  box-shadow: 0 10px 25px -14px rgba(122,23,48,0.2); /* سایه‌ی صورتی ملایم */
+  transition: transform .25s, box-shadow .25s; /* انیمیشن هاور */
+}
+.salon-card:hover{ transform: translateY(-6px); box-shadow: var(--shadow); } /* حرکت به بالا و سایه‌ی بیشتر هنگام هاور */
+.salon-img{
+  border-radius: var(--radius-sm); /* گردی از متغیر */
+  overflow:hidden; /* مخفی کردن سرریز */
+  aspect-ratio: 1/1; /* نسبت ابعاد مربع */
+  margin-bottom: 14px; /* فاصله‌ی پایین */
+}
+.salon-img img{ width:100%; height:100%; object-fit:cover; } /* تصویر با پوشش کامل */
+.salon-card h3{ font-size: 1rem; margin-bottom: 4px; } /* عنوان سالن */
+.salon-service{ font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 10px; } /* نوع خدمت با رنگ ملایم */
+.salon-price{ font-weight: 800; color: var(--rose-700); margin-bottom: 6px; display:flex; gap:8px; align-items:baseline; } /* قیمت با رنگ گلبهی */
+.price-old{ font-size: 0.78rem; color: #b8a9ae; text-decoration: line-through; font-weight: 500; } /* قیمت قبلی با خط خورده */
+.stars{ color: var(--gold); font-size: 0.85rem; } /* ستاره‌ها به رنگ طلایی */
+.stars span{ color: var(--ink-soft); font-size: 0.75rem; } /* تعداد امتیاز با رنگ ملایم */
+.sale-badge{
+  position:absolute; /* موقعیت مطلق نسبت به کارت */
+  top: 20px; right: 20px; /* قرارگیری در گوشه‌ی بالا راست */
+  background: var(--rose-700); /* پس‌زمینه گلبهی */
+  color:#fff; /* متن سفید */
+  font-size: 0.7rem; /* اندازه‌ی کوچک */
+  font-weight: 700; /* ضخیم */
+  padding: 4px 10px; /* فاصله‌ی داخلی */
+  border-radius: 999px; /* گردی کامل */
+  z-index: 2; /* لایه‌ی بالاتر */
+}
+.slide-arrow{
+  position:absolute; /* موقعیت مطلق نسبت به سالن-slider */
+  top:50%; transform: translateY(-50%); /* وسط‌چین عمودی */
+  width: 42px; height:42px; /* ابعاد دکمه */
+  border-radius:50%; /* گردی کامل */
+  background:#fff; /* پس‌زمینه سفید */
+  box-shadow: var(--shadow); /* سایه از متغیر */
+  color: var(--rose-700); /* رنگ آیکون گلبهی */
+  font-size: 1.3rem; /* اندازه‌ی آیکون */
+  display:flex; align-items:center; justify-content:center; /* وسط‌چین آیکون */
+}
+.slide-arrow-right{ right: -21px; } /* موقعیت دکمه‌ی راست */
+.slide-arrow-left{ left: -21px; } /* موقعیت دکمه‌ی چپ */
+
+/* ---------- بنرها ---------- */
+.promo-banners{ padding: 70px 0; } /* فاصله‌ی داخلی بخش بنرها */
+.promo-grid{
+  display:grid; /* نمایش گرید */
+  grid-template-columns: 1fr 1fr; /* دو ستون مساوی */
+  gap: 24px; /* فاصله‌ی بین بنرها */
+}
+.promo-card{
+  border-radius: var(--radius-lg); /* گردی از متغیر */
+  padding: 46px; /* فاصله‌ی داخلی بزرگ */
+  min-height: 190px; /* حداقل ارتفاع */
+  display:flex; /* نمایش فلکس */
+  flex-direction:column; /* چیدمان عمودی */
+  justify-content:center; /* وسط‌چین عمودی */
+  gap: 14px; /* فاصله‌ی بین آیتم‌ها */
+}
+.promo-pink{
+  background: linear-gradient(120deg, var(--rose-600), var(--rose-900)); /* گرادیان صورتی */
+  color:#fff; /* متن سفید */
+}
+.promo-pink .promo-eyebrow{ color: var(--rose-200); } /* برچسب با رنگ گلبهی روشن */
+.promo-pink h3{ font-size: 1.5rem; font-weight: 800; max-width: 320px; } /* عنوان با حداکثر عرض */
+.promo-light{ background: var(--rose-200); } /* پس‌زمینه روشن برای بنر دوم */
+.promo-light h3{ font-size: 1.5rem; font-weight: 800; color: var(--rose-900); max-width: 320px; } /* عنوان با رنگ تیره */
+.promo-eyebrow{ font-weight: 700; font-size: 0.85rem; color: var(--rose-600); } /* برچسب بنر */
+.promo-pink .btn-primary{ background: #fff; color: var(--rose-700); box-shadow:none; width: fit-content; } /* دکمه‌ی سفید در بنر صورتی */
+
+/* ---------- گالری ---------- */
+.gallery{ padding: 20px 0 70px; text-align:center; } /* بخش گالری با متن وسط */
+.gallery .section-title{ margin-bottom: 30px; } /* فاصله‌ی پایین عنوان */
+.gallery-grid{
+  max-width: 1200px; /* حداکثر عرض */
+  margin: 0 auto; /* مرکزچین */
+  padding: 0 24px; /* فاصله‌ی داخلی افقی */
+  display: grid; /* نمایش گرید */
+  grid-template-columns: repeat(6, 1fr); /* ۶ ستون مساوی */
+  gap: 14px; /* فاصله‌ی بین تصاویر */
+}
+
+.gallery-grid img{
+  width: 100%; /* عرض کامل */
+  aspect-ratio: 16 / 9; /* نسبت ابعاد ۱۶ به ۹ */
+  object-fit: cover; /* پوشش کامل با برش */
+  border-radius: var(--radius-sm); /* گردی از متغیر */
+  transition: transform .3s ease; /* انیمیشن بزرگنمایی */
+  display: block; /* نمایش بلوکی */
+}
+
+.gallery-grid img:hover{ transform: scale(1.04); } /* بزرگنمایی هنگام هاور */
+
+/* ---------- نوار اعتماد ---------- */
+.trust-strip{
+  background: var(--rose-900); /* پس‌زمینه گلبهی تیره */
+  color: #fdeaf1; /* متن روشن */
+  padding: 32px 0; /* فاصله‌ی داخلی */
+}
+.trust-grid{
+  display:grid; /* نمایش گرید */
+  grid-template-columns: repeat(4, 1fr); /* ۴ ستون مساوی */
+  gap: 20px; /* فاصله‌ی بین آیتم‌ها */
+}
+.trust-item{
+  display:flex; /* نمایش فلکس */
+  align-items:center; /* وسط‌چین عمودی */
+  gap: 12px; /* فاصله‌ی بین آیکون و متن */
+  font-weight: 600; /* ضخیم */
+  font-size: 0.9rem; /* اندازه‌ی فونت */
+  justify-content:center; /* وسط‌چین افقی */
+}
+
+/* ---------- فوتر ---------- */
+.site-footer{ background: #fff5f7; padding: 60px 0 0; } /* فوتر با پس‌زمینه صورتی بسیار روشن */
+.footer-grid{
+  display:grid; /* نمایش گرید */
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr; /* ستون‌ها با عرض‌های متفاوت */
+  gap: 36px; /* فاصله‌ی بین ستون‌ها */
+  padding-bottom: 46px; /* فاصله‌ی پایین */
+  border-bottom: 1px solid var(--rose-200); /* خط جداکننده‌ی پایین */
+}
+.footer-brand p{ color: var(--ink-soft); font-size: 0.88rem; margin-top: 14px; max-width: 320px; } /* توضیح برند */
+.footer-col h5{ font-size: 0.95rem; margin-bottom: 16px; color: var(--rose-900); } /* عنوان ستون فوتر */
+.footer-col a, .footer-col p{
+  display:block; /* نمایش بلوکی برای لینک‌ها و متن‌ها */
+  color: var(--ink-soft); /* رنگ ملایم */
+  font-size: 0.88rem; /* اندازه‌ی فونت */
+  margin-bottom: 10px; /* فاصله‌ی پایین */
+}
+.footer-col a:hover{ color: var(--rose-600); } /* تغییر رنگ لینک به گلبهی هنگام هاور */
+.footer-bottom{
+  text-align:center; /* متن وسط */
+  padding: 22px 0; /* فاصله‌ی داخلی */
+  font-size: 0.82rem; /* اندازه‌ی فونت کوچک */
+  color: var(--ink-soft); /* رنگ ملایم */
+}
+
+/* ===================================================
+   ریسپانسیو
+=================================================== */
+@media (max-width: 1024px){
+  .hero-inner{ grid-template-columns: 1fr; } /* هیرو یک ستونه در تبلت */
+  .hero-media{ order:-1; } /* تصویر هیرو به بالای صفحه می‌رود */
+  .hero-media img{ height: 340px; } /* کاهش ارتفاع تصویر */
+  .salon-grid{ grid-template-columns: repeat(3, 1fr); } /* ۳ ستون برای سالن‌ها */
+  .gallery-grid{ grid-template-columns: repeat(3, 1fr); } /* ۳ ستون برای گالری */
+  .footer-grid{ grid-template-columns: 1fr 1fr; } /* ۲ ستون برای فوتر */
+  .main-nav{ display:none; } /* مخفی کردن منوی اصلی در تبلت */
+}
+
+@media (max-width: 640px){
+  .hero-text h1{ font-size: 2.1rem; } /* کاهش اندازه‌ی تیتر در موبایل */
+  .features-grid{ grid-template-columns: repeat(2, 1fr); } /* ۲ ستون برای ویژگی‌ها */
+  .quick-search{ flex-direction:column; align-items: stretch; } /* جستجوی سریع به صورت ستونی */
+  .qs-btn{ align-self: stretch; } /* دکمه‌ی جستجو با عرض کامل */
+  .salon-grid{ grid-template-columns: repeat(2, 1fr); } /* ۲ ستون برای سالن‌ها در موبایل */
+  .category-grid{ gap: 24px; } /* کاهش فاصله‌ی بین دسته‌ها */
+  .category-circle{ width: 90px; height: 90px; } /* کاهش ابعاد دایره‌ی دسته‌ها */
+  .gallery-grid{ grid-template-columns: repeat(2, 1fr); } /* ۲ ستون برای گالری */
+  .promo-grid{ grid-template-columns: 1fr; } /* بنرها یک ستونه */
+  .trust-grid{ grid-template-columns: repeat(2, 1fr); } /* ۲ ستون برای نوار اعتماد */
+  .footer-grid{ grid-template-columns: 1fr; } /* فوتر یک ستونه */
+  .slide-arrow{ display:none; } /* مخفی کردن دکمه‌های لغزنده در موبایل */
+}
+
+/* ===================================================
+   بردکرامب + هیرو صفحات داخلی
+=================================================== */
+.breadcrumb{
+  background: var(--rose-100); /* پس‌زمینه گلبهی روشن */
+  padding: 14px 0; /* فاصله‌ی داخلی */
+  font-size: 0.85rem; /* اندازه‌ی فونت */
+  color: var(--ink-soft); /* رنگ ملایم */
+}
+.breadcrumb a:hover{ color: var(--rose-700); } /* تغییر رنگ لینک به گلبهی هنگام هاور */
+.breadcrumb .current{ color: var(--rose-700); font-weight: 600; } /* صفحه‌ی جاری با رنگ گلبهی و ضخیم */
+
+.page-hero{
+  padding: 56px 0 60px; /* فاصله‌ی داخلی */
+  text-align:center; /* متن وسط */
+  background: linear-gradient(180deg, var(--rose-100) 0%, var(--cream) 100%); /* گرادیان */
+}
+.page-hero h1{
+  font-size: 2.2rem; /* اندازه‌ی تیتر */
+  font-weight: 900; /* خیلی ضخیم */
+  color: var(--rose-900); /* رنگ از متغیر */
+  margin: 10px 0 14px; /* فاصله‌ی عمودی */
+}
+.page-hero-sub{
+  color: var(--ink-soft); /* رنگ ملایم */
+  max-width: 600px; /* حداکثر عرض */
+  margin: 0 auto; /* مرکزچین */
+}
+.page-hero-pink{
+  background: linear-gradient(135deg, var(--rose-700), var(--rose-900)); /* گرادیان صورتی تیره */
+}
+.page-hero-pink .section-eyebrow, .page-hero-pink h1, .page-hero-pink .page-hero-sub{ color:#fff; } /* همه‌ی متن‌ها سفید */
+.page-hero-pink .section-eyebrow{ color: var(--rose-200); } /* برچسب با رنگ گلبهی روشن */
+
+/* ===================================================
+   کارت‌های خدمات (صفحه خدمات)
+=================================================== */
+.services-list{ padding: 20px 0 90px; } /* فاصله‌ی داخلی بخش خدمات */
+.services-grid{
+  display:grid; /* نمایش گرید */
+  grid-template-columns: repeat(4, 1fr); /* ۴ ستون مساوی */
+  gap: 24px; /* فاصله‌ی بین کارت‌ها */
+}
+.service-card {
+  background: #fff; /* پس‌زمینه سفید */
+  border-radius: var(--radius-md); /* گردی از متغیر */
+  padding: 16px 16px 20px; /* فاصله‌ی داخلی */
+  box-shadow: 0 10px 25px -14px rgba(122, 23, 48, 0.2); /* سایه‌ی صورتی ملایم */
+  transition: transform 0.25s, box-shadow 0.25s; /* انیمیشن هاور */
+  display: flex; /* نمایش فلکس */
+  flex-direction: column; /* چیدمان عمودی */
+  height: 100%; /* ارتفاع یکسان برای همه‌ی کارت‌ها */
+}
+
+.service-card:hover {
+  transform: translateY(-6px); /* حرکت به بالا هنگام هاور */
+  box-shadow: var(--shadow); /* سایه از متغیر */
+}
+
+.service-card-img {
+  border-radius: var(--radius-sm); /* گردی از متغیر */
+  overflow: hidden; /* مخفی کردن سرریز */
+  aspect-ratio: 1/1; /* نسبت ابعاد مربع */
+  margin-bottom: 14px; /* فاصله‌ی پایین */
+}
+.service-card-img img {
+  width: 100%; /* عرض کامل تصویر */
+  height: 100%; /* ارتفاع کامل تصویر */
+  object-fit: cover; /* پوشش کامل کادر با برش تصویر */
+}
+
+.service-card h3 {
+  font-size: 1.05rem; /* اندازه‌ی عنوان خدمت */
+  margin-bottom: 6px; /* فاصله‌ی پایین عنوان */
+}
+
+.service-card p {
+  font-size: 0.85rem; /* اندازه‌ی متن توضیحات */
+  color: var(--ink-soft); /* رنگ ملایم از متغیر */
+  margin-bottom: 16px; /* فاصله‌ی پایین پاراگراف */
+  min-height: 42px; /* حداقل ارتفاع برای یکنواختی */
+  flex-shrink: 0; /* جلوگیری از جمع‌شدن پاراگراف در فلکس */
+}
+
+.service-card-foot {
+  display: flex; /* نمایش فلکس برای چیدمان افقی */
+  align-items: center; /* وسط‌چین عمودی آیتم‌ها */
+  justify-content: space-between; /* فاصله‌ی مساوی بین آیتم‌ها */
+  gap: 10px; /* فاصله‌ی بین آیتم‌ها */
+  margin-top: auto; /* کلید اصلی! پا را به پایین کارت می‌چسباند */
+  flex-wrap: wrap; /* در صورت نیاز به خط بعد برود (برای موبایل) */
+}
+
+/* اگر دکمه‌ها قدهای مختلف دارن، اینجوری هم‌تراز می‌شن */
+.service-card-foot .btn {
+  white-space: nowrap; /* متن دکمه به خط بعد نرود */
+}
+
+/* ===================================================
+   صفحه خدمات آرایشگری — دسته‌بندی و کارت خدمت
+=================================================== */
+.services-catnav{
+  display:flex; /* نمایش فلکس برای چیدمان افقی */
+  flex-wrap:wrap; /* در صورت نیاز به خط بعد برود */
+  justify-content:center; /* وسط‌چین افقی */
+  gap: 10px; /* فاصله‌ی بین آیتم‌ها */
+  padding: 26px 0 6px; /* فاصله‌ی داخلی عمودی */
+}
+.services-catnav a{
+  padding: 9px 20px; /* فاصله‌ی داخلی */
+  border-radius: 999px; /* گردی کامل */
+  border: 1px solid var(--rose-200); /* حاشیه‌ی گلبهی روشن */
+  font-size: 0.85rem; /* اندازه‌ی فونت */
+  font-weight: 700; /* ضخیم */
+  color: var(--rose-700); /* رنگ گلبهی */
+  background:#fff; /* پس‌زمینه سفید */
+  transition: background .2s, color .2s, border-color .2s; /* انیمیشن هاور */
+}
+.services-catnav a:hover{ background: var(--rose-600); color:#fff; border-color: var(--rose-600); } /* تغییرات هنگام هاور */
+
+.service-category{ padding: 50px 0; scroll-margin-top: 90px; } /* بخش دسته‌بندی خدمات با فاصله برای اسکرول */
+.service-category.alt-bg{ background: var(--rose-100); } /* پس‌زمینه متفاوت برای حالت alt */
+.service-category-head{ margin-bottom: 34px; } /* فاصله‌ی پایین هدر دسته‌بندی */
+.service-category-head h2{ font-size: 1.5rem; font-weight: 800; color: var(--rose-900); margin-bottom: 6px; } /* عنوان دسته */
+.service-category-head p{ color: var(--ink-soft); font-size: 0.9rem; } /* توضیح دسته */
+
+.service-duration{
+  display:flex; /* نمایش فلکس */
+  align-items:center; /* وسط‌چین عمودی */
+  gap: 5px; /* فاصله‌ی بین آیتم‌ها */
+  font-size: 0.78rem; /* اندازه‌ی کوچک */
+  color: var(--ink-soft); /* رنگ ملایم */
+  margin-bottom: 10px; /* فاصله‌ی پایین */
+}
+.consult-badge{ color: var(--rose-700); font-weight: 700; } /* نشان مشاوره با رنگ گلبهی */
+
+/* ===================================================
+   پنل جستجو (سراسری)
+=================================================== */
+.search-panel{
+  display:none; /* مخفی بودن پیش‌فرض */
+  position: fixed; /* موقعیت ثابت در صفحه */
+  inset:0; /* پوشش کامل صفحه (چپ، راست، بالا، پایین = ۰) */
+  background: rgba(44,31,36,.55); /* پس‌زمینه‌ی نیمه‌شفاف تیره */
+  z-index: 260; /* لایه‌ی بسیار بالا */
+  align-items: flex-start; /* تراز از بالا */
+  justify-content: center; /* وسط‌چین افقی */
+  padding: 90px 20px 20px; /* فاصله‌ی داخلی */
+}
+.search-panel:target{ display:flex; } /* نمایش پنل زمانی که در URL target باشد */
+.search-panel-inner{
+  background:#fff; /* پس‌زمینه سفید */
+  border-radius: var(--radius-lg); /* گردی از متغیر */
+  box-shadow: var(--shadow); /* سایه از متغیر */
+  padding: 26px; /* فاصله‌ی داخلی */
+  width: 100%; /* عرض کامل */
+  max-width: 560px; /* حداکثر عرض */
+}
+.search-form{ display:flex; gap: 10px; align-items:center; } /* فرم جستجو با فلکس */
+.search-form input{
+  flex:1; /* رشد برای پر کردن فضا */
+  border: 1px solid var(--rose-200); /* حاشیه‌ی گلبهی روشن */
+  border-radius: 999px; /* گردی کامل */
+  padding: 12px 18px; /* فاصله‌ی داخلی */
+  font-family: inherit; /* ارث‌بری فونت */
+  font-size: 0.9rem; /* اندازه‌ی فونت */
+}
+.search-close{
+  width: 40px; height:40px; /* ابعاد دکمه‌ی بستن */
+  display:flex; align-items:center; justify-content:center; /* وسط‌چین آیکون */
+  border-radius: 50%; /* گردی کامل */
+  color: var(--ink-soft); /* رنگ ملایم */
+  font-size: 1.1rem; /* اندازه‌ی آیکون */
+  flex-shrink:0; /* جلوگیری از جمع‌شدن */
+}
+.search-close:hover{ background: var(--rose-100); } /* پس‌زمینه هنگام هاور */
+.search-quick{
+  display:flex; /* نمایش فلکس */
+  flex-wrap:wrap; /* در صورت نیاز به خط بعد */
+  align-items:center; /* وسط‌چین عمودی */
+  gap: 8px; /* فاصله‌ی بین آیتم‌ها */
+  margin-top: 16px; /* فاصله‌ی بالا */
+  font-size: 0.85rem; /* اندازه‌ی فونت */
+}
+.search-quick > span{ color: var(--ink-soft); font-weight: 600; } /* برچسب "جستجوی سریع" */
+.search-quick a{
+  padding: 6px 14px; /* فاصله‌ی داخلی */
+  border-radius: 999px; /* گردی کامل */
+  background: var(--rose-100); /* پس‌زمینه گلبهی روشن */
+  color: var(--rose-700); /* رنگ گلبهی */
+  font-weight: 600; /* ضخیم */
+}
+.search-quick a:hover{ background: var(--rose-600); color:#fff; } /* تغییرات هنگام هاور */
+
+/* ===================================================
+   سبد خرید
+=================================================== */
+.cart-page{ padding: 50px 0 90px; } /* فاصله‌ی داخلی صفحه‌ی سبد خرید */
+.cart-page-grid{ display:grid; grid-template-columns: 1.6fr 1fr; gap: 34px; align-items:start; } /* گرید دوستونی برای سبد خرید */
+.cart-list{ display:flex; flex-direction:column; gap: 16px; } /* لیست سبد خرید به صورت ستونی */
+.cart-row{
+  display:flex; /* نمایش فلکس */
+  align-items:center; /* وسط‌چین عمودی */
+  gap: 18px; /* فاصله‌ی بین آیتم‌ها */
+  background:#fff; /* پس‌زمینه سفید */
+  border: 1px solid var(--rose-200); /* حاشیه‌ی گلبهی روشن */
+  border-radius: var(--radius-md); /* گردی از متغیر */
+  padding: 14px; /* فاصله‌ی داخلی */
+}
+.cart-row-img{ width: 84px; height:84px; border-radius: var(--radius-sm); overflow:hidden; flex-shrink:0; } /* تصویر محصول در سبد */
+.cart-row-img img{ width:100%; height:100%; object-fit:cover; } /* تصویر با پوشش کامل */
+.cart-row-info{ flex:1; } /* اطلاعات محصول با رشد */
+.cart-row-info h4{ font-size: 0.98rem; margin-bottom: 4px; } /* عنوان محصول */
+.cart-row-info span{ font-size: 0.82rem; color: var(--ink-soft); } /* توضیحات محصول */
+.cart-row-qty{
+  display:flex; /* نمایش فلکس */
+  align-items:center; /* وسط‌چین عمودی */
+  gap: 8px; /* فاصله‌ی بین آیتم‌ها */
+  border: 1px solid var(--rose-200); /* حاشیه‌ی گلبهی روشن */
+  border-radius: 999px; /* گردی کامل */
+  padding: 4px 6px; /* فاصله‌ی داخلی */
+}
+.cart-row-qty button{
+  width: 26px; height:26px; /* ابعاد دکمه‌های + و - */
+  border-radius:50%; /* گردی کامل */
+  color: var(--rose-700); /* رنگ گلبهی */
+  font-weight:700; /* ضخیم */
+}
+.cart-row-qty button:hover{ background: var(--rose-100); } /* پس‌زمینه هنگام هاور */
+.cart-row-qty span{ min-width: 18px; text-align:center; font-weight:700; color: var(--ink); } /* تعداد */
+.cart-row-price{ font-weight: 800; color: var(--rose-700); min-width: 100px; text-align:left; } /* قیمت با رنگ گلبهی */
+.cart-row-remove{
+  width: 34px; height:34px; /* ابعاد دکمه‌ی حذف */
+  border-radius:50%; /* گردی کامل */
+  display:flex; align-items:center; justify-content:center; /* وسط‌چین آیکون */
+  color: var(--ink-soft); /* رنگ ملایم */
+  font-size: 1rem; /* اندازه‌ی آیکون */
+  flex-shrink:0; /* جلوگیری از جمع‌شدن */
+}
+.cart-row-remove:hover{ background: var(--rose-100); color: var(--rose-700); } /* تغییرات هنگام هاور */
+
+.cart-empty-note{ color: var(--ink-soft); font-size: 0.85rem; margin-top: 10px; } /* پیام سبد خرید خالی */
+
+.cart-summary{
+  background:#fff; /* پس‌زمینه سفید */
+  border: 1px solid var(--rose-200); /* حاشیه‌ی گلبهی روشن */
+  border-radius: var(--radius-lg); /* گردی از متغیر */
+  padding: 26px; /* فاصله‌ی داخلی */
+  position: sticky; /* چسبنده هنگام اسکرول */
+  top: 90px; /* فاصله از بالای صفحه */
+}
+.cart-summary h3{ color: var(--rose-900); margin-bottom: 18px; font-size: 1.1rem; } /* عنوان خلاصه سبد */
+.cart-summary-row{
+  display:flex; /* نمایش فلکس */
+  justify-content:space-between; /* فاصله‌ی مساوی بین دو طرف */
+  font-size: 0.9rem; /* اندازه‌ی فونت */
+  color: var(--ink-soft); /* رنگ ملایم */
+  margin-bottom: 12px; /* فاصله‌ی پایین */
+}
+.cart-summary-total{
+  display:flex; /* نمایش فلکس */
+  justify-content:space-between; /* فاصله‌ی مساوی بین دو طرف */
+  font-weight: 800; /* خیلی ضخیم */
+  color: var(--rose-900); /* رنگ تیره */
+  font-size: 1.05rem; /* اندازه‌ی فونت */
+  padding-top: 14px; /* فاصله‌ی بالا */
+  margin-top: 6px; /* فاصله‌ی بالا */
+  border-top: 1px solid var(--rose-200); /* خط جداکننده */
+}
+.cart-summary .btn{ width:100%; margin-top: 20px; } /* دکمه‌ی پرداخت با عرض کامل */
+.cart-promo{ display:flex; gap:8px; margin-bottom: 16px; } /* بخش کد تخفیف */
+.cart-promo input{
+  flex:1; /* رشد برای پر کردن فضا */
+  border: 1px solid var(--rose-200); /* حاشیه‌ی گلبهی روشن */
+  border-radius: var(--radius-sm); /* گردی از متغیر */
+  padding: 10px 12px; /* فاصله‌ی داخلی */
+  font-family: inherit; /* ارث‌بری فونت */
+  font-size: 0.85rem; /* اندازه‌ی فونت */
+}
+
+/* ===================================================
+   رزرو نوبت خدمات
+=================================================== */
+.booking-info-list{
+  background: var(--rose-100); /* پس‌زمینه گلبهی روشن */
+  border-radius: var(--radius-lg); /* گردی از متغیر */
+  padding: 30px 26px; /* فاصله‌ی داخلی */
+  height: 100%; /* ارتفاع کامل */
+}
+.booking-info-list h3{ color: var(--rose-900); margin-bottom: 18px; font-size: 1.1rem; } /* عنوان بخش رزرو */
+.booking-info-item{ display:flex; gap: 12px; margin-bottom: 20px; align-items:flex-start; } /* هر آیتم اطلاعات */
+.booking-info-item svg{ color: var(--rose-600); flex-shrink:0; margin-top: 2px; } /* آیکون با رنگ گلبهی */
+.booking-info-item h4{ font-size: 0.92rem; margin-bottom: 4px; } /* عنوان آیتم */
+.booking-info-item p{ font-size: 0.82rem; color: var(--ink-soft); } /* توضیح آیتم */
+
+@media (max-width: 1024px){
+  .cart-page-grid{ grid-template-columns: 1fr; } /* سبد خرید یک ستونه در تبلت */
+  .cart-summary{ position: static; } /* خلاصه سبد خرید بدون چسبندگی در تبلت */
+}
+@media (max-width: 640px){
+  .cart-row{ flex-wrap:wrap; } /* ردیف سبد خرید به چند خط در موبایل */
+  .cart-row-price{ text-align:right; } /* قیمت در راست‌چین در موبایل */
+  .search-form{ flex-wrap:wrap; } /* فرم جستجو به چند خط در موبایل */
+}
+
+.cta-strip{ background: var(--rose-900); padding: 46px 0; } /* نوار دعوت به اقدام با پس‌زمینه گلبهی تیره */
+.cta-strip-inner{
+  display:flex; /* نمایش فلکس */
+  align-items:center; /* وسط‌چین عمودی */
+  justify-content:space-between; /* فاصله‌ی مساوی بین آیتم‌ها */
+  gap: 24px; /* فاصله‌ی بین آیتم‌ها */
+  flex-wrap: wrap; /* در صورت نیاز به خط بعد */
+  color:#fff; /* متن سفید */
+}
+.cta-strip-inner h3{ font-size: 1.3rem; margin-bottom: 6px; } /* عنوان نوار */
+.cta-strip-inner p{ color: var(--rose-200); font-size: 0.9rem; } /* توضیح با رنگ گلبهی روشن */
+.cta-strip-inner .btn-primary{ background:#fff; color: var(--rose-700); box-shadow:none; } /* دکمه‌ی سفید با متن گلبهی */
+/* ===================================================
+   فیلتر بار (صفحه سالن‌ها) — فیلتر و مرتب‌سازی کاملاً با CSS
+=================================================== */
+.filter-bar{ padding: 30px 0; border-bottom: 1px solid var(--rose-200); } /* نوار فیلتر با خط جداکننده */
+.filter-bar-inner{
+  display:flex; /* نمایش فلکس */
+  flex-direction: column; /* چیدمان عمودی */
+  gap: 18px; /* فاصله‌ی بین ردیف‌ها */
+}
+.filter-group{
+  display:flex; /* نمایش فلکس */
+  align-items:center; /* وسط‌چین عمودی */
+  gap: 14px; /* فاصله‌ی بین آیتم‌ها */
+  flex-wrap: wrap; /* در صورت نیاز به خط بعد */
+}
+.filter-label{
+  font-weight: 700; /* ضخیم */
+  font-size: 0.88rem; /* اندازه‌ی فونت */
+  color: var(--rose-900); /* رنگ تیره */
+  white-space: nowrap; /* متن در یک خط */
+}
+.filter-pills{
+  display:flex; /* نمایش فلکس */
+  gap: 8px; /* فاصله‌ی بین دکمه‌ها */
+  flex-wrap: wrap; /* در صورت نیاز به خط بعد */
+}
+.filter-pills input[type="radio"]{
+  position:absolute; /* موقعیت مطلق برای مخفی‌سازی */
+  opacity:0; /* کاملاً شفاف */
+  width:0; height:0; /* ابعاد صفر */
+}
+.filter-pills label{
+  cursor:pointer; /* نشانگر دست */
+  padding: 8px 16px; /* فاصله‌ی داخلی */
+  border-radius: 999px; /* گردی کامل */
+  border: 1px solid var(--rose-200); /* حاشیه‌ی گلبهی روشن */
+  font-size: 0.82rem; /* اندازه‌ی فونت */
+  font-weight: 600; /* ضخیم */
+  color: var(--ink-soft); /* رنگ ملایم */
+  background:#fff; /* پس‌زمینه سفید */
+  transition: background .2s, color .2s, border-color .2s; /* انیمیشن هاور */
+}
+.filter-pills label:hover{ border-color: var(--rose-600); } /* تغییر رنگ حاشیه هنگام هاور */
+.filter-pills input[type="radio"]:checked + label{
+  background: var(--rose-600); /* پس‌زمینه گلبهی برای حالت انتخاب */
+  border-color: var(--rose-600); /* حاشیه گلبهی */
+  color:#fff; /* متن سفید */
+}
+.filter-pills input[type="radio"]:focus-visible + label{
+  outline: 2px solid var(--rose-700); /* خط کانونی برای دسترسی‌پذیری */
+  outline-offset: 2px; /* فاصله‌ی خط از دکمه */
+}
+.salon-book-btn{ width:100%; margin-top: 12px; } /* دکمه‌ی رزرو با عرض کامل */
+
+/* --- فیلتر دسته‌بندی: مخفی‌کردن برندهایی که با دسته انتخابی مطابقت ندارند --- */
+body:has(#f-cat-skincare:checked) .salon-grid-full .salon-card:not([data-category="skincare"]),
+body:has(#f-cat-makeup:checked) .salon-grid-full .salon-card:not([data-category="makeup"]),
+body:has(#f-cat-haircare:checked) .salon-grid-full .salon-card:not([data-category="haircare"]),
+body:has(#f-cat-accessories:checked) .salon-grid-full .salon-card:not([data-category="accessories"]),
+body:has(#f-cat-fragrance:checked) .salon-grid-full .salon-card:not([data-category="fragrance"]),
+/* --- فیلتر محدوده قیمت: مخفی‌کردن برندهایی که با محدوده انتخابی مطابقت ندارند --- */
+body:has(#f-tier-economy:checked) .salon-grid-full .salon-card:not([data-tier="economy"]),
+body:has(#f-tier-mid:checked) .salon-grid-full .salon-card:not([data-tier="mid"]),
+body:has(#f-tier-luxury:checked) .salon-grid-full .salon-card:not([data-tier="luxury"]){
+  display: none; /* مخفی کردن کارت‌های نامرتبط */
+}
+
+/* --- مرتب‌سازی: ارزان‌ترین اول --- */
+body:has(#f-sort-cheap:checked) .salon-grid-full .salon-card:nth-child(3){ order: 1; }
+body:has(#f-sort-cheap:checked) .salon-grid-full .salon-card:nth-child(6){ order: 2; }
+body:has(#f-sort-cheap:checked) .salon-grid-full .salon-card:nth-child(8){ order: 3; }
+body:has(#f-sort-cheap:checked) .salon-grid-full .salon-card:nth-child(2){ order: 4; }
+body:has(#f-sort-cheap:checked) .salon-grid-full .salon-card:nth-child(1){ order: 5; }
+body:has(#f-sort-cheap:checked) .salon-grid-full .salon-card:nth-child(4){ order: 6; }
+body:has(#f-sort-cheap:checked) .salon-grid-full .salon-card:nth-child(5){ order: 7; }
+body:has(#f-sort-cheap:checked) .salon-grid-full .salon-card:nth-child(7){ order: 8; }
+/* ترتیب‌دهی مجدد کارت‌ها بر اساس قیمت (ارزان‌ترین اول) */
+
+/* --- مرتب‌سازی: بیشترین امتیاز اول --- */
+body:has(#f-sort-rating:checked) .salon-grid-full .salon-card:nth-child(2){ order: 1; }
+body:has(#f-sort-rating:checked) .salon-grid-full .salon-card:nth-child(5){ order: 2; }
+body:has(#f-sort-rating:checked) .salon-grid-full .salon-card:nth-child(1){ order: 3; }
+body:has(#f-sort-rating:checked) .salon-grid-full .salon-card:nth-child(4){ order: 4; }
+body:has(#f-sort-rating:checked) .salon-grid-full .salon-card:nth-child(3){ order: 5; }
+body:has(#f-sort-rating:checked) .salon-grid-full .salon-card:nth-child(8){ order: 6; }
+body:has(#f-sort-rating:checked) .salon-grid-full .salon-card:nth-child(6){ order: 7; }
+body:has(#f-sort-rating:checked) .salon-grid-full .salon-card:nth-child(7){ order: 8; }
+/* ترتیب‌دهی مجدد کارت‌ها بر اساس امتیاز (بیشترین اول) */
+
+/* ===================================================
+   تخفیف‌ها
+=================================================== */
+.offers-list{ padding: 60px 0 90px; } /* فاصله‌ی داخلی بخش تخفیف‌ها */
+.offers-grid{
+  display:grid; /* نمایش گرید */
+  grid-template-columns: repeat(3, 1fr); /* ۳ ستون مساوی */
+  gap: 26px; /* فاصله‌ی بین کارت‌ها */
+}
+.offer-card{
+  background:#fff; /* پس‌زمینه سفید */
+  border-radius: var(--radius-md); /* گردی از متغیر */
+  padding: 16px 16px 20px; /* فاصله‌ی داخلی */
+  box-shadow: 0 10px 25px -14px rgba(122,23,48,0.2); /* سایه‌ی صورتی ملایم */
+}
+.offer-card-img{ position:relative; border-radius: var(--radius-sm); overflow:hidden; aspect-ratio: 1/1; margin-bottom: 14px; } /* تصویر تخفیف با نسبت مربع */
+.offer-card-img img{ width:100%; height:100%; object-fit:cover; } /* تصویر با پوشش کامل */
+.offer-percent{
+  position:absolute; top:14px; right:14px; /* موقعیت در گوشه‌ی بالا راست */
+  background: var(--rose-700); color:#fff; /* پس‌زمینه گلبهی با متن سفید */
+  font-size: 0.75rem; font-weight: 700; /* اندازه‌ی کوچک و ضخیم */
+  padding: 5px 12px; border-radius: 999px; /* فاصله‌ی داخلی و گردی کامل */
+}
+.offer-card h3{ font-size: 1.05rem; margin-bottom: 10px; } /* عنوان تخفیف */
+.offer-card .btn{ width:100%; margin-top: 14px; } /* دکمه با عرض کامل */
+
+.newsletter{ background: var(--rose-100); padding: 54px 0; } /* بخش خبرنامه با پس‌زمینه گلبهی روشن */
+.newsletter-inner{
+  display:flex; /* نمایش فلکس */
+  align-items:center; /* وسط‌چین عمودی */
+  justify-content:space-between; /* فاصله‌ی مساوی بین آیتم‌ها */
+  gap: 24px; /* فاصله‌ی بین آیتم‌ها */
+  flex-wrap: wrap; /* در صورت نیاز به خط بعد */
+}
+.newsletter-inner h3{ color: var(--rose-900); margin-bottom: 6px; } /* عنوان خبرنامه */
+.newsletter-inner p{ color: var(--ink-soft); font-size: 0.9rem; } /* توضیح خبرنامه */
+.newsletter-form{ display:flex; gap: 12px; } /* فرم خبرنامه با فلکس */
+.newsletter-form input{
+  border: 1px solid var(--rose-200); /* حاشیه‌ی گلبهی روشن */
+  border-radius: 999px; /* گردی کامل */
+  padding: 12px 20px; /* فاصله‌ی داخلی */
+  font-family: inherit; /* ارث‌بری فونت */
+  min-width: 240px; /* حداقل عرض */
+}
+
+/* ===================================================
+   درباره ما
+=================================================== */
+.about-teaser{ padding: 70px 0; } /* بخش درباره ما */
+.about-teaser-inner{
+  display:grid; /* نمایش گرید */
+  grid-template-columns: 0.9fr 1.1fr; /* دو ستون با نسبت‌های متفاوت */
+  gap: 50px; /* فاصله‌ی بین ستون‌ها */
+  align-items:center; /* وسط‌چین عمودی */
+}
+.about-teaser-media img{
+  border-radius: var(--radius-lg); /* گردی از متغیر */
+  box-shadow: var(--shadow); /* سایه از متغیر */
+  height: 360px; /* ارتفاع ثابت */
+  width:100%; /* عرض کامل */
+  object-fit:cover; /* پوشش کامل با برش */
+}
+.about-teaser-text p{ color: var(--ink-soft); margin-bottom: 18px; } /* پاراگراف‌های درباره ما */
+
+.stats-strip{ background: var(--rose-900); padding: 46px 0; } /* نوار آمار با پس‌زمینه گلبهی تیره */
+.stats-grid{
+  display:grid; /* نمایش گرید */
+  grid-template-columns: repeat(4, 1fr); /* ۴ ستون مساوی */
+  text-align:center; /* متن وسط */
+  color:#fff; /* متن سفید */
+}
+.stat-item strong{ display:block; font-size: 2rem; font-weight: 900; color: var(--rose-200); } /* عدد آمار با رنگ گلبهی روشن */
+.stat-item span{ font-size: 0.85rem; color: #f6d7e2; } /* توضیح آمار */
+
+/* ===================================================
+   مراحل کار (سفر زیبایی)
+=================================================== */
+.steps{ padding: 80px 0; background: var(--rose-100); } /* بخش مراحل با پس‌زمینه گلبهی روشن */
+.steps-grid{
+  display:grid; /* نمایش گرید */
+  grid-template-columns: repeat(4, 1fr); /* ۴ ستون مساوی */
+  gap: 24px; /* فاصله‌ی بین آیتم‌ها */
+}
+.step-item{
+  background:#fff; /* پس‌زمینه سفید */
+  border-radius: var(--radius-md); /* گردی از متغیر */
+  padding: 28px 20px; /* فاصله‌ی داخلی */
+  text-align:center; /* متن وسط */
+  box-shadow: 0 10px 25px -16px rgba(122,23,48,0.2); /* سایه‌ی صورتی ملایم */
+}
+.step-num{
+  display:inline-flex; /* نمایش فلکس درون‌خطی */
+  width: 40px; height:40px; /* ابعاد دایره‌ی شماره */
+  align-items:center; justify-content:center; /* وسط‌چین عدد */
+  border-radius: 50%; /* گردی کامل */
+  background: var(--rose-600); /* پس‌زمینه گلبهی */
+  color:#fff; /* متن سفید */
+  font-weight: 800; /* ضخیم */
+  margin-bottom: 14px; /* فاصله‌ی پایین */
+}
+.step-item h4{ font-size: 1rem; margin-bottom: 8px; } /* عنوان مرحله */
+.step-item p{ font-size: 0.85rem; color: var(--ink-soft); } /* توضیح مرحله */
+
+/* ===================================================
+   نظرات کاربران
+=================================================== */
+.testimonials{ padding: 80px 0; } /* بخش نظرات */
+.testimonial-grid{
+  display:grid; /* نمایش گرید */
+  grid-template-columns: repeat(3, 1fr); /* ۳ ستون مساوی */
+  gap: 24px; /* فاصله‌ی بین کارت‌ها */
+}
+.testimonial-card{
+  background:#fff; /* پس‌زمینه سفید */
+  border: 1px solid var(--rose-200); /* حاشیه‌ی گلبهی روشن */
+  border-radius: var(--radius-md); /* گردی از متغیر */
+  padding: 26px; /* فاصله‌ی داخلی */
+}
+.testimonial-card .stars{ color: var(--gold); margin-bottom: 12px; } /* ستاره‌های طلایی */
+.testimonial-card p{ font-size: 0.9rem; margin-bottom: 14px; } /* متن نظر */
+.testimonial-card span{ font-weight: 700; color: var(--rose-900); font-size: 0.85rem; } /* نام کاربر */
+
+/* ===================================================
+   سوالات متداول
+=================================================== */
+.faq{ padding: 20px 0 90px; } /* بخش سوالات متداول */
+.faq-inner{ max-width: 780px; } /* حداکثر عرض برای مرکزچین */
+.faq-item{
+  background: var(--rose-100); /* پس‌زمینه گلبهی روشن */
+  border-radius: var(--radius-sm); /* گردی از متغیر */
+  padding: 16px 20px; /* فاصله‌ی داخلی */
+  margin-bottom: 14px; /* فاصله‌ی پایین */
+}
+.faq-item summary{
+  cursor:pointer; /* نشانگر دست */
+  font-weight: 700; /* ضخیم */
+  color: var(--rose-900); /* رنگ تیره */
+  list-style: none; /* حذف نشانگر پیش‌فرض */
+  display:flex; /* نمایش فلکس */
+  align-items:center; /* وسط‌چین عمودی */
+  justify-content:space-between; /* فاصله‌ی مساوی */
+}
+.faq-item summary::-webkit-details-marker{ display:none; } /* حذف نشانگر در مرورگرهای WebKit */
+.faq-item summary::after{
+  content: "+"; /* نشانگر باز کردن */
+  font-size: 1.3rem; /* اندازه‌ی نشانگر */
+  color: var(--rose-600); /* رنگ گلبهی */
+  margin-right: 10px; /* فاصله‌ی راست */
+}
+.faq-item[open] summary::after{ content: "−"; } /* تغییر نشانگر هنگام باز بودن */
+.faq-item p{ margin-top: 12px; color: var(--ink-soft); font-size: 0.9rem; } /* پاسخ سوال */
+
+/* ===================================================
+   تماس با ما
+=================================================== */
+.contact-cards{ padding: 70px 0 20px; } /* بخش کارت‌های تماس */
+.contact-cards-grid{
+  display:grid; /* نمایش گرید */
+  grid-template-columns: repeat(4, 1fr); /* ۴ ستون مساوی */
+  gap: 22px; /* فاصله‌ی بین کارت‌ها */
+}
+.contact-card{
+  background: var(--rose-100); /* پس‌زمینه گلبهی روشن */
+  border-radius: var(--radius-md); /* گردی از متغیر */
+  padding: 26px 20px; /* فاصله‌ی داخلی */
+  text-align:center; /* متن وسط */
+}
+.contact-card svg{ color: var(--rose-600); margin-bottom: 10px; } /* آیکون با رنگ گلبهی */
+.contact-card h4{ margin-bottom: 6px; font-size: 1rem; } /* عنوان کارت */
+.contact-card p{ font-size: 0.85rem; color: var(--ink-soft); } /* توضیح کارت */
+
+.contact-main{ padding: 60px 0 90px; } /* بخش اصلی تماس */
+.contact-main-grid{
+  display:grid; /* نمایش گرید */
+  grid-template-columns: 1.1fr 0.9fr; /* دو ستون با نسبت‌های متفاوت */
+  gap: 36px; /* فاصله‌ی بین ستون‌ها */
+  align-items:stretch; /* کشیده شدن به ارتفاع یکسان */
+}
+.contact-form{
+  background:#fff; /* پس‌زمینه سفید */
+  border: 1px solid var(--rose-200); /* حاشیه‌ی گلبهی روشن */
+  border-radius: var(--radius-lg); /* گردی از متغیر */
+  padding: 34px; /* فاصله‌ی داخلی */
+}
+.contact-form h3{ color: var(--rose-900); margin-bottom: 20px; } /* عنوان فرم */
+.form-row{ display:grid; grid-template-columns: 1fr 1fr; gap: 16px; } /* ردیف دوستونی برای فرم */
+.form-field{ margin-bottom: 16px; display:flex; flex-direction:column; gap:6px; } /* هر فیلد فرم */
+.form-field label{ font-size: 0.85rem; font-weight: 600; color: var(--ink); } /* برچسب فیلد */
+.form-field input, .form-field select, .form-field textarea{
+  border: 1px solid var(--rose-200); /* حاشیه‌ی گلبهی روشن */
+  border-radius: var(--radius-sm); /* گردی از متغیر */
+  padding: 11px 14px; /* فاصله‌ی داخلی */
+  font-family: inherit; /* ارث‌بری فونت */
+  font-size: 0.9rem; /* اندازه‌ی فونت */
+  resize: vertical; /* امکان تغییر اندازه به صورت عمودی */
+}
+.contact-map{
+  border-radius: var(--radius-lg); /* گردی از متغیر */
+  overflow:hidden; /* مخفی کردن سرریز */
+  min-height: 320px; /* حداقل ارتفاع */
+  box-shadow: var(--shadow); /* سایه از متغیر */
+}
+
+/* ===================================================
+   مودال رزرو (فقط با CSS، بدون جاوااسکریپت)
+=================================================== */
+.booking-modal{
+  display:none; /* مخفی بودن پیش‌فرض */
+  position: fixed; /* موقعیت ثابت */
+  inset: 0; /* پوشش کامل صفحه */
+  background: rgba(44,31,36,.55); /* پس‌زمینه‌ی نیمه‌شفاف تیره */
+  z-index: 300; /* لایه‌ی بسیار بالا */
+  align-items:center; /* وسط‌چین عمودی */
+  justify-content:center; /* وسط‌چین افقی */
+  padding: 20px; /* فاصله‌ی داخلی */
+}
+.booking-modal:target{ display:flex; } /* نمایش مودال زمانی که در URL target باشد */
+.booking-modal-inner{
+  background:#fff; /* پس‌زمینه سفید */
+  border-radius: var(--radius-lg); /* گردی از متغیر */
+  padding: 44px 36px; /* فاصله‌ی داخلی */
+  text-align:center; /* متن وسط */
+  max-width: 360px; /* حداکثر عرض */
+  box-shadow: var(--shadow); /* سایه از متغیر */
+}
+.modal-icon{
+  display:inline-flex; /* نمایش فلکس درون‌خطی */
+  width: 56px; height:56px; /* ابعاد آیکون */
+  border-radius:50%; /* گردی کامل */
+  background: var(--rose-100); /* پس‌زمینه گلبهی روشن */
+  color: var(--rose-700); /* رنگ گلبهی */
+  align-items:center; justify-content:center; /* وسط‌چین آیکون */
+  font-size: 1.6rem; /* اندازه‌ی آیکون */
+  margin-bottom: 16px; /* فاصله‌ی پایین */
+}
+.booking-modal-inner h3{ color: var(--rose-900); margin-bottom: 10px; } /* عنوان مودال */
+.booking-modal-inner p{ color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 20px; } /* توضیح مودال */
+.modal-actions{ display:flex; gap: 10px; justify-content:center; flex-wrap:wrap; } /* دکمه‌های مودال */
+
+/* ===================================================
+   ریسپانسیو - بخش‌های جدید
+=================================================== */
+@media (max-width: 1024px){
+  .services-grid{ grid-template-columns: repeat(2, 1fr); } /* ۲ ستون برای خدمات در تبلت */
+  .salon-grid-full{ grid-template-columns: repeat(2, 1fr); } /* ۲ ستون برای سالن‌ها در تبلت */
+  .offers-grid{ grid-template-columns: repeat(2, 1fr); } /* ۲ ستون برای تخفیف‌ها در تبلت */
+  .about-teaser-inner{ grid-template-columns: 1fr; } /* درباره ما یک ستونه در تبلت */
+  .about-teaser-media img{ height: 260px; } /* کاهش ارتفاع تصویر درباره ما */
+  .steps-grid{ grid-template-columns: repeat(2, 1fr); } /* ۲ ستون برای مراحل در تبلت */
+  .testimonial-grid{ grid-template-columns: 1fr; } /* نظرات یک ستونه در تبلت */
+  .contact-cards-grid{ grid-template-columns: repeat(2, 1fr); } /* ۲ ستون برای کارت‌های تماس در تبلت */
+  .contact-main-grid{ grid-template-columns: 1fr; } /* تماس با ما یک ستونه در تبلت */
+  .stats-grid{ grid-template-columns: repeat(2, 1fr); gap: 24px; } /* ۲ ستون برای آمار در تبلت */
+}
+
+@media (max-width: 640px){
+  .services-grid{ grid-template-columns: 1fr; } /* خدمات یک ستونه در موبایل */
+  .salon-grid-full{ grid-template-columns: 1fr; } /* سالن‌ها یک ستونه در موبایل */
+  .offers-grid{ grid-template-columns: 1fr; } /* تخفیف‌ها یک ستونه در موبایل */
+  .steps-grid{ grid-template-columns: 1fr; } /* مراحل یک ستونه در موبایل */
+  .contact-cards-grid{ grid-template-columns: 1fr; } /* کارت‌های تماس یک ستونه در موبایل */
+  .form-row{ grid-template-columns: 1fr; } /* فرم یک ستونه در موبایل */
+  .cta-strip-inner{ flex-direction:column; text-align:center; } /* نوار CTA به صورت ستونی در موبایل */
+  .newsletter-inner{ flex-direction:column; text-align:center; } /* خبرنامه به صورت ستونی در موبایل */
+  .newsletter-form{ width:100%; } /* فرم خبرنامه با عرض کامل */
+  .newsletter-form input{ flex:1; min-width: 0; } /* فیلد ورودی خبرنامه با رشد */
+  .page-hero h1{ font-size: 1.7rem; } /* کاهش اندازه‌ی تیتر صفحات داخلی در موبایل */
+}
